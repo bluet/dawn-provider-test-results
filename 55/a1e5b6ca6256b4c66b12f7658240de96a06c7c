@@ -1,0 +1,55 @@
+README.md
+  s_4b90615a19d8fe::t_4ec4caa9d87e48 1-91
+bunny-20261201/README.txt
+  s_4b90615a19d8fe::t_1053eb9892129c 1-41
+bunny-20261201/bunny-provider-test.sh
+  s_4b90615a19d8fe::t_333bd8764798f2 1-47
+bunny-20261201/output.txt
+  s_4b90615a19d8fe::t_19e7060748d89f 1-286
+coredns-20261203/README.txt
+  s_4b90615a19d8fe::t_a3622a67a1de03 1-116
+coredns-20261203/output.txt
+  s_4b90615a19d8fe::t_a9177f7e8f3b3f 1-289
+coredns-20261203/public-resolvers-output.txt
+  s_4b90615a19d8fe::t_0b6e5e5bf2813b 1-248
+coredns-20261203/public-resolvers-run2-dawn.sh
+  s_4b90615a19d8fe::t_22d0f2634378ad 1-25
+coredns-20261203/public-resolvers-run2-output.txt
+  s_4b90615a19d8fe::t_30c3d886a8bea1 1-488
+coredns-20261203/public-resolvers-run2.sh
+  s_4b90615a19d8fe::t_df355c1465f311 1-31
+coredns-20261203/public-resolvers.sh
+  s_4b90615a19d8fe::t_1285237659777d 1-35
+coredns-20261203/run.sh
+  s_4b90615a19d8fe::t_5634733065e42b 1-151
+coredns-20261203/template-1-type-by-name.Corefile
+  s_4b90615a19d8fe::t_8bcdff86ca52dd 1-7
+coredns-20261203/template-2-any.Corefile
+  s_4b90615a19d8fe::t_c232357873a2f0 1-7
+coredns-20261203/template-3-view.Corefile
+  s_4b90615a19d8fe::t_2ebd3a11c26967 1-36
+coredns-20261203/template-4-view-signed.Corefile
+  s_4b90615a19d8fe::t_eb4b4cfb4dbf5d 1-42
+coredns-20261203/unbound-check-output.txt
+  s_4b90615a19d8fe::t_ea637cbbfa9cb8 1-27
+coredns-20261203/unbound-check.sh
+  s_4b90615a19d8fe::t_7c83ae1c46f1f6 1-50
+coredns-20261203/unbound.Dockerfile
+  s_4b90615a19d8fe::t_94fd6bc7684be9 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "55a1e5b6ca6256b4c66b12f7658240de96a06c7c",
+  "prompts": {},
+  "sessions": {
+    "s_4b90615a19d8fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c36976e0-42f0-4ef3-96f2-f86477b27440",
+        "model": "unknown"
+      },
+      "human_author": "BlueT - Matthew Lien - 練喆明 <BlueT@BlueT.org>"
+    }
+  }
+}
