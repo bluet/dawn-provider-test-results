@@ -1,0 +1,7 @@
+dawn-test.example:53 {
+    template IN ANY dawn-test.example {
+        match "^(?P<id>[a-z0-9-]+)[.]_agents[.]dawn-test[.]example[.]$"
+        answer "{{ .Name }} 60 IN TYPE65417 \# {{ len .Group.id }} {{ printf \"%x\" .Group.id }}"
+    }
+    errors
+}

@@ -1,0 +1,248 @@
+Public resolvers in front of stock CoreDNS 1.15.0 (online signing), a test zone (name replaced by <zone>), DS published at the parent
+queries sent from one host in Taiwan with dig 9.20.31; about 30 queries per resolver
+
+=== google (8.8.8.8)  2026-12-03T10:46:23Z ===
+ control (SVCB asked first at a fresh name):
+  ctl-google-30683.nsec.<zone>           SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-google-4715.nsec.<zone>             HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-google-4715.nsec.<zone>             HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-google-4715.nsec.<zone>             HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-google-4715.nsec.<zone>             SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-google-4715.nsec.<zone>             SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-google-4715.nsec.<zone>             SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-google-4715.nsec.<zone>             MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-google-21835.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-google-21835.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-google-21835.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-google-21835.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-google-21835.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-google-21835.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-google-21835.nsec.<zone>            MX     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-google-5101.nsec.<zone>             HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-google-5101.nsec.<zone>             HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-google-5101.nsec.<zone>             HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-google-5101.nsec.<zone>             SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-google-5101.nsec.<zone>             SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-google-5101.nsec.<zone>             SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-google-5101.nsec.<zone>             MX     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== cloudflare (1.1.1.1)  2026-12-03T10:46:48Z ===
+ control (SVCB asked first at a fresh name):
+  ctl-cloudflare-22835.nsec.<zone>       SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-cloudflare-20883.nsec.<zone>        HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-cloudflare-20883.nsec.<zone>        HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-cloudflare-20883.nsec.<zone>        HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-cloudflare-20883.nsec.<zone>        SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-cloudflare-20883.nsec.<zone>        SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-cloudflare-20883.nsec.<zone>        SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-cloudflare-20883.nsec.<zone>        MX     NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-cloudflare-12050.nsec.<zone>        HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-cloudflare-12050.nsec.<zone>        HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-cloudflare-12050.nsec.<zone>        HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-cloudflare-12050.nsec.<zone>        SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-cloudflare-12050.nsec.<zone>        SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-cloudflare-12050.nsec.<zone>        SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-cloudflare-12050.nsec.<zone>        MX     NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-cloudflare-9675.nsec.<zone>         HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-cloudflare-9675.nsec.<zone>         HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-cloudflare-9675.nsec.<zone>         HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-cloudflare-9675.nsec.<zone>         SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-cloudflare-9675.nsec.<zone>         SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-cloudflare-9675.nsec.<zone>         SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-cloudflare-9675.nsec.<zone>         MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== quad9 (9.9.9.9)  2026-12-03T10:47:15Z ===
+ control (SVCB asked first at a fresh name):
+  ctl-quad9-17519.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-quad9-2078.nsec.<zone>              HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-quad9-2078.nsec.<zone>              HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-quad9-2078.nsec.<zone>              HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-quad9-2078.nsec.<zone>              SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-quad9-2078.nsec.<zone>              SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-quad9-2078.nsec.<zone>              SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-quad9-2078.nsec.<zone>              MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-quad9-27691.nsec.<zone>             HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-quad9-27691.nsec.<zone>             HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-quad9-27691.nsec.<zone>             HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-quad9-27691.nsec.<zone>             SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t2-quad9-27691.nsec.<zone>             SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t2-quad9-27691.nsec.<zone>             SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t2-quad9-27691.nsec.<zone>             MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-quad9-7568.nsec.<zone>              HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-quad9-7568.nsec.<zone>              HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-quad9-7568.nsec.<zone>              HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-quad9-7568.nsec.<zone>              SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-quad9-7568.nsec.<zone>              SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-quad9-7568.nsec.<zone>              SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-quad9-7568.nsec.<zone>              MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== opendns (208.67.222.222)  2026-12-03T10:47:47Z ===
+ control (SVCB asked first at a fresh name):
+  ctl-opendns-24382.nsec.<zone>          SVCB   REFUSED [qr rd ra] answers=0  
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-opendns-25191.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-opendns-25191.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-opendns-25191.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-opendns-25191.nsec.<zone>           SVCB   REFUSED [qr rd ra] answers=0  
+  t1-opendns-25191.nsec.<zone>           SVCB   REFUSED [qr rd ra] answers=0  
+  t1-opendns-25191.nsec.<zone>           SVCB   REFUSED [qr rd ra] answers=0  
+  t1-opendns-25191.nsec.<zone>           MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-opendns-27538.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-opendns-27538.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-opendns-27538.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-opendns-27538.nsec.<zone>           SVCB   REFUSED [qr rd ra] answers=0  
+  t2-opendns-27538.nsec.<zone>           SVCB   REFUSED [qr rd ra] answers=0  
+  t2-opendns-27538.nsec.<zone>           SVCB   REFUSED [qr rd ra] answers=0  
+  t2-opendns-27538.nsec.<zone>           MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-opendns-6850.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-opendns-6850.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-opendns-6850.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-opendns-6850.nsec.<zone>            SVCB   REFUSED [qr rd ra] answers=0  
+  t3-opendns-6850.nsec.<zone>            SVCB   REFUSED [qr rd ra] answers=0  
+  t3-opendns-6850.nsec.<zone>            SVCB   REFUSED [qr rd ra] answers=0  
+  t3-opendns-6850.nsec.<zone>            MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== hinet (168.95.1.1)  2026-12-03T10:48:17Z ===
+ control (SVCB asked first at a fresh name):
+  ctl-hinet-18641.nsec.<zone>            SVCB   NOERROR [qr rd ra] answers=1  SVCB	1 . alpn="h2" port=443
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-hinet-30577.nsec.<zone>             HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-hinet-30577.nsec.<zone>             HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-hinet-30577.nsec.<zone>             HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-hinet-30577.nsec.<zone>             SVCB   NOERROR [qr rd ra] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-hinet-30577.nsec.<zone>             SVCB   NOERROR [qr rd ra] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-hinet-30577.nsec.<zone>             SVCB   NOERROR [qr rd ra] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-hinet-30577.nsec.<zone>             MX     NOERROR [qr rd ra] answers=1  MX	0 .
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-hinet-5759.nsec.<zone>              HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-hinet-5759.nsec.<zone>              HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-hinet-5759.nsec.<zone>              HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-hinet-5759.nsec.<zone>              SVCB   NOERROR [qr rd ra] answers=1  SVCB	1 . alpn="h2" port=443
+  t2-hinet-5759.nsec.<zone>              SVCB   NOERROR [qr rd ra] answers=1  SVCB	1 . alpn="h2" port=443
+  t2-hinet-5759.nsec.<zone>              SVCB   NOERROR [qr rd ra] answers=1  SVCB	1 . alpn="h2" port=443
+  t2-hinet-5759.nsec.<zone>              MX     NOERROR [qr rd ra] answers=1  MX	0 .
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-hinet-11159.nsec.<zone>             HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-hinet-11159.nsec.<zone>             HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-hinet-11159.nsec.<zone>             HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-hinet-11159.nsec.<zone>             SVCB   NOERROR [qr rd ra] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-hinet-11159.nsec.<zone>             SVCB   NOERROR [qr rd ra] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-hinet-11159.nsec.<zone>             SVCB   NOERROR [qr rd ra] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-hinet-11159.nsec.<zone>             MX     NOERROR [qr rd ra] answers=1  MX	0 .
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            CAA    NOERROR [qr rd ra] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== quad101 (101.101.101.101)  2026-12-03T10:48:48Z ===
+ control (SVCB asked first at a fresh name):
+  ctl-quad101-29622.nsec.<zone>          SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-quad101-19093.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-quad101-19093.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-quad101-19093.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-quad101-19093.nsec.<zone>           SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-quad101-19093.nsec.<zone>           SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-quad101-19093.nsec.<zone>           SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-quad101-19093.nsec.<zone>           MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-quad101-2211.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-quad101-2211.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-quad101-2211.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-quad101-2211.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t2-quad101-2211.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t2-quad101-2211.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t2-quad101-2211.nsec.<zone>            MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-quad101-3609.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-quad101-3609.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-quad101-3609.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-quad101-3609.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-quad101-3609.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-quad101-3609.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-quad101-3609.nsec.<zone>            MX     NOERROR [qr rd ra ad] answers=1  MX	0 .
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== adguard (94.140.14.14)  2026-12-03T10:49:13Z ===
+ control (SVCB asked first at a fresh name):
+  ctl-adguard-28481.nsec.<zone>          SVCB   NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-adguard-15421.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-adguard-15421.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-adguard-15421.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-adguard-15421.nsec.<zone>           SVCB   NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-adguard-15421.nsec.<zone>           SVCB   NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-adguard-15421.nsec.<zone>           SVCB   NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-adguard-15421.nsec.<zone>           MX     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-adguard-5404.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-adguard-5404.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-adguard-5404.nsec.<zone>            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-adguard-5404.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-adguard-5404.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-adguard-5404.nsec.<zone>            SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t2-adguard-5404.nsec.<zone>            MX     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-adguard-31067.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-adguard-31067.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-adguard-31067.nsec.<zone>           HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-adguard-31067.nsec.<zone>           SVCB   NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-adguard-31067.nsec.<zone>           SVCB   NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-adguard-31067.nsec.<zone>           SVCB   NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t3-adguard-31067.nsec.<zone>           MX     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            HTTPS  NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  nsec.<zone>                            CAA    NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+

@@ -1,0 +1,42 @@
+# template-3-view.Corefile with online signing added to both blocks.
+dawn-test.example:53 {
+    view type-65417 {
+        expr type() == 'TYPE65417'
+    }
+    template IN ANY dawn-test.example {
+        match "^(?P<id>[a-z0-9-]+)[.]_agents[.]dawn-test[.]example[.]$"
+        answer "{{ .Name }} 60 IN TYPE65417 \# {{ len .Group.id }} {{ printf \"%x\" .Group.id }}"
+        fallthrough
+    }
+    template IN ANY dawn-test.example {
+        match ".*"
+        rcode NXDOMAIN
+        authority "dawn-test.example. 60 IN SOA ns1.dawn-test.example. hostmaster.dawn-test.example. 1 3600 600 86400 60"
+    }
+    dnssec {
+        key file /z/KEYFILE
+    }
+    errors
+}
+dawn-test.example:53 {
+    template IN SVCB dawn-test.example {
+        match "^(?P<id>[a-z0-9-]+)[.]_agents[.]dawn-test[.]example[.]$"
+        answer "{{ .Name }} 60 IN SVCB 1 {{ .Group.id }}.dawn-test.example. alpn=\"mcp\" port=\"443\" key65400=\"https://{{ .Group.id }}.dawn-test.example/cap.json\""
+        fallthrough
+    }
+    template IN ANY dawn-test.example {
+        match "^(?P<id>[a-z0-9-]+)[.]_agents[.]dawn-test[.]example[.]$"
+        rcode NOERROR
+        authority "dawn-test.example. 60 IN SOA ns1.dawn-test.example. hostmaster.dawn-test.example. 1 3600 600 86400 60"
+        fallthrough
+    }
+    template IN ANY dawn-test.example {
+        match ".*"
+        rcode NXDOMAIN
+        authority "dawn-test.example. 60 IN SOA ns1.dawn-test.example. hostmaster.dawn-test.example. 1 3600 600 86400 60"
+    }
+    dnssec {
+        key file /z/KEYFILE
+    }
+    errors
+}

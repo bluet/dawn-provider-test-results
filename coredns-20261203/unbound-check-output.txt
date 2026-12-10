@@ -1,0 +1,27 @@
+A DAN record and a DNS-AID SVCB record on stock CoreDNS, Unbound with default settings in front
+run at 2026-12-03T10:14:07Z
+server: coredns/coredns:1.15.0 CoreDNS-1.15.0 linux/arm64, go1.27.3, a6fde3f 
+resolver: Unbound, Version 1.25.2, from the alpine:3 package
+tools: DiG 9.20.31
+
+=== signed online (dnssec plugin) ===
+denial record straight from the server (HTTPS asked at each name):
+  dan-test._agents.dawn-test.example   HTTPS      NOERROR [qr aa]  NSEC \000.dan-test._agents.dawn-test.example. A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.dawn-test.example  HTTPS      NOERROR [qr aa]  NSEC \000.svcb-test._agents.dawn-test.example. A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+through Unbound (defaults), in this order:
+  dan-test._agents.dawn-test.example   HTTPS      NOERROR [qr rd ra ad]  NSEC \000.dan-test._agents.dawn-test.example. A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.dawn-test.example   TYPE65417  NOERROR [qr rd ra ad]  NSEC \000.dan-test._agents.dawn-test.example. A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.dawn-test.example  HTTPS      NOERROR [qr rd ra ad]  NSEC \000.svcb-test._agents.dawn-test.example. A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.dawn-test.example  SVCB       NOERROR [qr rd ra ad]  NSEC \000.svcb-test._agents.dawn-test.example. A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+queries of those two types that reached CoreDNS: 0
+
+=== signed ahead (sign plugin, served by file) ===
+denial record straight from the server (HTTPS asked at each name):
+  dan-test._agents.dawn-test.example   HTTPS      NOERROR [qr aa]  NSEC svcb-test._agents.dawn-test.example. RRSIG NSEC TYPE65417
+  svcb-test._agents.dawn-test.example  HTTPS      NOERROR [qr aa]  NSEC ns1.dawn-test.example. RRSIG NSEC SVCB
+through Unbound (defaults), in this order:
+  dan-test._agents.dawn-test.example   HTTPS      NOERROR [qr rd ra ad]  NSEC svcb-test._agents.dawn-test.example. RRSIG NSEC TYPE65417
+  dan-test._agents.dawn-test.example   TYPE65417  NOERROR [qr rd ra ad]  TYPE65417 \# 1 00
+  svcb-test._agents.dawn-test.example  HTTPS      NOERROR [qr rd ra ad]  NSEC ns1.dawn-test.example. RRSIG NSEC SVCB
+  svcb-test._agents.dawn-test.example  SVCB       NOERROR [qr rd ra ad]  SVCB 1 mcp.dawn-test.example. alpn="mcp" port=443 key65400="mcp"
+queries of those two types that reached CoreDNS: 2

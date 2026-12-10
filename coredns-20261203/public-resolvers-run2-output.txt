@@ -1,0 +1,488 @@
+Stock CoreDNS 1.15.0 (<stock-zone>, <stock-dawn-zone>) and the build with wider type lists (<patched-zone>, <patched-dawn-zone>) side by side behind public resolvers; DS records published
+queries sent from one host in Taiwan with dig 9.20.31
+
+=== google-stock (8.8.8.8) zone <stock-zone> trigger HTTPS  2026-12-03T12:13:27Z ===
+ control (SVCB asked first at a fresh name):
+  c-13493-google-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-20449-google-stock.<stock-zone>   HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-20449-google-stock.<stock-zone>   HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-20449-google-stock.<stock-zone>   HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-20449-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-20449-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-20449-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-20449-google-stock.<stock-zone>   MX        NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-9594-google-stock.<stock-zone>    HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-9594-google-stock.<stock-zone>    HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-9594-google-stock.<stock-zone>    HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-9594-google-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-9594-google-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-9594-google-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-9594-google-stock.<stock-zone>    MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-10570-google-stock.<stock-zone>   HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-10570-google-stock.<stock-zone>   HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-10570-google-stock.<stock-zone>   HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-10570-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-10570-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-10570-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-10570-google-stock.<stock-zone>   MX        NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  <stock-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+
+=== google-patched (8.8.8.8) zone <patched-zone> trigger HTTPS  2026-12-03T12:13:57Z ===
+ control (SVCB asked first at a fresh name):
+  c-9474-google-patched.<patched-zone>   SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-28457-google-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t1-28457-google-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t1-28457-google-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t1-28457-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28457-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28457-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28457-google-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-25428-google-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t2-25428-google-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t2-25428-google-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t2-25428-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-25428-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-25428-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-25428-google-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-22175-google-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t3-22175-google-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t3-22175-google-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t3-22175-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-22175-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-22175-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-22175-google-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  <patched-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB SPF URI CAA
+  <patched-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB SPF URI CAA
+  <patched-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB SPF URI CAA
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== google-stock (8.8.8.8) zone <stock-zone> trigger AAAA  2026-12-03T12:14:29Z ===
+ control (SVCB asked first at a fresh name):
+  c-25618-google-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t1-18737-google-stock.<stock-zone>   AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-18737-google-stock.<stock-zone>   AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-18737-google-stock.<stock-zone>   AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-18737-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-18737-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-18737-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-18737-google-stock.<stock-zone>   MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 2: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t2-19635-google-stock.<stock-zone>   AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-19635-google-stock.<stock-zone>   AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-19635-google-stock.<stock-zone>   AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-19635-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-19635-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-19635-google-stock.<stock-zone>   SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-19635-google-stock.<stock-zone>   MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 3: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t3-6037-google-stock.<stock-zone>    AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-6037-google-stock.<stock-zone>    AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-6037-google-stock.<stock-zone>    AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-6037-google-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-6037-google-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-6037-google-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-6037-google-stock.<stock-zone>    MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ apex: AAAA three times (no data is correct), then CAA three times:
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+
+=== google-patched (8.8.8.8) zone <patched-zone> trigger AAAA  2026-12-03T12:14:58Z ===
+ control (SVCB asked first at a fresh name):
+  c-14252-google-patched.<patched-zone>  SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t1-10858-google-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-10858-google-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-10858-google-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-10858-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-10858-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-10858-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-10858-google-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 2: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t2-7254-google-patched.<patched-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t2-7254-google-patched.<patched-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t2-7254-google-patched.<patched-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t2-7254-google-patched.<patched-zone>  SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-7254-google-patched.<patched-zone>  SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-7254-google-patched.<patched-zone>  SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-7254-google-patched.<patched-zone>  MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 3: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t3-21146-google-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t3-21146-google-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t3-21146-google-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t3-21146-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-21146-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-21146-google-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-21146-google-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ apex: AAAA three times (no data is correct), then CAA three times:
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== adguard-stock (94.140.14.14) zone <stock-zone> trigger HTTPS  2026-12-03T12:15:34Z ===
+ control (SVCB asked first at a fresh name):
+  c-4355-adguard-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-22006-adguard-stock.<stock-zone>  HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-22006-adguard-stock.<stock-zone>  HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-22006-adguard-stock.<stock-zone>  HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-22006-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-22006-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-22006-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-22006-adguard-stock.<stock-zone>  MX        NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-410-adguard-stock.<stock-zone>    HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-410-adguard-stock.<stock-zone>    HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-410-adguard-stock.<stock-zone>    HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-410-adguard-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-410-adguard-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-410-adguard-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-410-adguard-stock.<stock-zone>    MX        NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-29613-adguard-stock.<stock-zone>  HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-29613-adguard-stock.<stock-zone>  HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-29613-adguard-stock.<stock-zone>  HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-29613-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-29613-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-29613-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-29613-adguard-stock.<stock-zone>  MX        NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  <stock-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+
+=== adguard-patched (94.140.14.14) zone <patched-zone> trigger HTTPS  2026-12-03T12:16:19Z ===
+ control (SVCB asked first at a fresh name):
+  c-18681-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t1-29399-adguard-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t1-29399-adguard-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t1-29399-adguard-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t1-29399-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-29399-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-29399-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-29399-adguard-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 2: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t2-10366-adguard-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t2-10366-adguard-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t2-10366-adguard-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t2-10366-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-10366-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-10366-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-10366-adguard-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 3: HTTPS three times (no data is correct), then SVCB three times and MX once:
+  t3-32646-adguard-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t3-32646-adguard-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t3-32646-adguard-patched.<patched-zone> HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  t3-32646-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-32646-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-32646-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-32646-adguard-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ apex: HTTPS three times (no data is correct), then CAA three times:
+  <patched-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB SPF URI CAA
+  <patched-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB SPF URI CAA
+  <patched-zone>                         HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB SPF URI CAA
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== adguard-stock (94.140.14.14) zone <stock-zone> trigger AAAA  2026-12-03T12:16:53Z ===
+ control (SVCB asked first at a fresh name):
+  c-9556-adguard-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t1-19839-adguard-stock.<stock-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-19839-adguard-stock.<stock-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-19839-adguard-stock.<stock-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-19839-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-19839-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-19839-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-19839-adguard-stock.<stock-zone>  MX        NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ round 2: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t2-19392-adguard-stock.<stock-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-19392-adguard-stock.<stock-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-19392-adguard-stock.<stock-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-19392-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-19392-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t2-19392-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-19392-adguard-stock.<stock-zone>  MX        NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ round 3: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t3-23699-adguard-stock.<stock-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-23699-adguard-stock.<stock-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-23699-adguard-stock.<stock-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-23699-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-23699-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-23699-adguard-stock.<stock-zone>  SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t3-23699-adguard-stock.<stock-zone>  MX        NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+ apex: AAAA three times (no data is correct), then CAA three times:
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+
+=== adguard-patched (94.140.14.14) zone <patched-zone> trigger AAAA  2026-12-03T12:17:22Z ===
+ control (SVCB asked first at a fresh name):
+  c-14660-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t1-24451-adguard-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-24451-adguard-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-24451-adguard-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-24451-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-24451-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-24451-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-24451-adguard-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 2: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t2-9683-adguard-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t2-9683-adguard-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t2-9683-adguard-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t2-9683-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-9683-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-9683-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t2-9683-adguard-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ round 3: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t3-12247-adguard-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t3-12247-adguard-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t3-12247-adguard-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t3-12247-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-12247-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-12247-adguard-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t3-12247-adguard-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ apex: AAAA three times (no data is correct), then CAA three times:
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== cloudflare-stock (1.1.1.1) zone <stock-zone> trigger AAAA  2026-12-03T12:17:56Z ===
+ control (SVCB asked first at a fresh name):
+  c-25641-cloudflare-stock.<stock-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t1-12966-cloudflare-stock.<stock-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-12966-cloudflare-stock.<stock-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-12966-cloudflare-stock.<stock-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-12966-cloudflare-stock.<stock-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-12966-cloudflare-stock.<stock-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-12966-cloudflare-stock.<stock-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 . alpn="h2" port=443
+  t1-12966-cloudflare-stock.<stock-zone> MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ apex: AAAA three times (no data is correct), then CAA three times:
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== cloudflare-patched (1.1.1.1) zone <patched-zone> trigger AAAA  2026-12-03T12:18:11Z ===
+ control (SVCB asked first at a fresh name):
+  c-31402-cloudflare-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t1-28477-cloudflare-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-28477-cloudflare-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-28477-cloudflare-patched.<patched-zone> AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-28477-cloudflare-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28477-cloudflare-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28477-cloudflare-patched.<patched-zone> SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28477-cloudflare-patched.<patched-zone> MX        NOERROR [qr rd ra ad] answers=1  MX	0 .
+ apex: AAAA three times (no data is correct), then CAA three times:
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== quad9-stock (9.9.9.9) zone <stock-zone> trigger AAAA  2026-12-03T12:18:25Z ===
+ control (SVCB asked first at a fresh name):
+  c-5246-quad9-stock.<stock-zone>      SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t1-28372-quad9-stock.<stock-zone>    AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-28372-quad9-stock.<stock-zone>    AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-28372-quad9-stock.<stock-zone>    AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-28372-quad9-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  t1-28372-quad9-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28372-quad9-stock.<stock-zone>    SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28372-quad9-stock.<stock-zone>    MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ apex: AAAA three times (no data is correct), then CAA three times:
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA HINFO MX TXT LOC SRV CERT SSHFP RRSIG NSEC DNSKEY TLSA HIP OPENPGPKEY SPF
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <stock-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+=== quad9-patched (9.9.9.9) zone <patched-zone> trigger AAAA  2026-12-03T12:18:41Z ===
+ control (SVCB asked first at a fresh name):
+  c-23612-quad9-patched.<patched-zone>   SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+ round 1: AAAA three times (no data is correct), then SVCB three times and MX once:
+  t1-28842-quad9-patched.<patched-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-28842-quad9-patched.<patched-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-28842-quad9-patched.<patched-zone>  AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA
+  t1-28842-quad9-patched.<patched-zone>  SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28842-quad9-patched.<patched-zone>  SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28842-quad9-patched.<patched-zone>  SVCB      NOERROR [qr rd ra ad] answers=1  SVCB 1 . alpn="h2" port=443
+  t1-28842-quad9-patched.<patched-zone>  MX        NOERROR [qr rd ra ad] answers=1  MX 0 .
+ apex: AAAA three times (no data is correct), then CAA three times:
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         AAAA      NOERROR [qr rd ra ad] answers=0  NSEC types: A NS SOA PTR HINFO MX TXT LOC SRV NAPTR CERT SSHFP RRSIG NSEC DNSKEY TLSA SMIMEA HIP CDS CDNSKEY OPENPGPKEY SVCB HTTPS SPF URI CAA
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+  <patched-zone>                         CAA       NOERROR [qr rd ra ad] answers=1  CAA	0 issue "letsencrypt.org"
+
+##### DAN and DNS-AID records from a zone file, signed online
+=== google-stock (8.8.8.8) zone <stock-dawn-zone>  2026-12-03T12:18:58Z ===
+ dan-test._agents.<stock-dawn-zone>: HTTPS three times (no data is correct), then TYPE65417 three times:
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+ svcb-test._agents.<stock-dawn-zone>: HTTPS three times (no data is correct), then SVCB three times:
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+
+=== google-patched (8.8.8.8) zone <patched-dawn-zone>  2026-12-03T12:19:09Z ===
+ dan-test._agents.<patched-dawn-zone>: HTTPS three times (no data is correct), then TYPE65417 three times:
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+ svcb-test._agents.<patched-dawn-zone>: HTTPS three times (no data is correct), then SVCB three times:
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+
+=== adguard-stock (94.140.14.14) zone <stock-dawn-zone>  2026-12-03T12:19:21Z ===
+ dan-test._agents.<stock-dawn-zone>: HTTPS three times (no data is correct), then TYPE65417 three times:
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+ svcb-test._agents.<stock-dawn-zone>: HTTPS three times (no data is correct), then SVCB three times:
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<stock-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+
+=== adguard-patched (94.140.14.14) zone <patched-dawn-zone>  2026-12-03T12:19:34Z ===
+ dan-test._agents.<patched-dawn-zone>: HTTPS three times (no data is correct), then TYPE65417 three times:
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+ svcb-test._agents.<patched-dawn-zone>: HTTPS three times (no data is correct), then SVCB three times:
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+
+=== cloudflare-stock (1.1.1.1) zone <stock-dawn-zone>  2026-12-03T12:19:48Z ===
+ dan-test._agents.<stock-dawn-zone>: HTTPS three times (no data is correct), then TYPE65417 three times:
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+ svcb-test._agents.<stock-dawn-zone>: HTTPS three times (no data is correct), then SVCB three times:
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<stock-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<stock-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<stock-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+
+=== cloudflare-patched (1.1.1.1) zone <patched-dawn-zone>  2026-12-03T12:20:00Z ===
+ dan-test._agents.<patched-dawn-zone>: HTTPS three times (no data is correct), then TYPE65417 three times:
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+ svcb-test._agents.<patched-dawn-zone>: HTTPS three times (no data is correct), then SVCB three times:
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+
+=== quad9-stock (9.9.9.9) zone <stock-dawn-zone>  2026-12-03T12:20:13Z ===
+ dan-test._agents.<stock-dawn-zone>: HTTPS three times (no data is correct), then TYPE65417 three times:
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<stock-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+ svcb-test._agents.<stock-dawn-zone>: HTTPS three times (no data is correct), then SVCB three times:
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<stock-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=0  NSEC types: A HINFO TXT AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
+  svcb-test._agents.<stock-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<stock-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+
+=== quad9-patched (9.9.9.9) zone <patched-dawn-zone>  2026-12-03T12:20:27Z ===
+ dan-test._agents.<patched-dawn-zone>: HTTPS three times (no data is correct), then TYPE65417 three times:
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+  dan-test._agents.<patched-dawn-zone>        TYPE65417 NOERROR [qr rd ra ad] answers=1  TYPE65417 \# 1 00
+ svcb-test._agents.<patched-dawn-zone>: HTTPS three times (no data is correct), then SVCB three times:
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       HTTPS     NOERROR [qr rd ra ad] answers=0  NSEC types: A PTR HINFO MX TXT AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB SPF URI CAA
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+  svcb-test._agents.<patched-dawn-zone>       SVCB      NOERROR [qr rd ra ad] answers=1  SVCB	1 mcp.<patched-dawn-zone>. alpn="mcp" port=443 key65400="mcp"
+

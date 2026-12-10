@@ -1,0 +1,286 @@
+run at 2026-12-01T07:13:01Z
+
+### AIDISCA as Type 65417
+PUT /dnszone/<zone-id>/records
+{"Type":65417,"Name":"pt-aidisca","Value":"\\# 1 00","Ttl":300}
+-> {
+  "error": {
+    "ErrorKey": "validation_error",
+    "Field": "Type",
+    "Message": "Unknown record type\r"
+  },
+  "status": 400
+}
+
+### AIINDEX as Type 65418
+PUT /dnszone/<zone-id>/records
+{"Type":65418,"Name":"pt-aiindex","Value":"\\# 1 00","Ttl":300}
+-> {
+  "error": {
+    "ErrorKey": "validation_error",
+    "Field": "Type",
+    "Message": "Unknown record type\r"
+  },
+  "status": 400
+}
+
+### next unused enumeration value, Type 16
+PUT /dnszone/<zone-id>/records
+{"Type":16,"Name":"pt-type16","Value":"\\# 1 00","Ttl":300}
+-> {
+  "error": {
+    "ErrorKey": "validation_error",
+    "Field": "Type",
+    "Message": "Unknown record type\r"
+  },
+  "status": 400
+}
+
+### SVCB, registered keys (alpn, port)
+PUT /dnszone/<zone-id>/records
+{"Type":13,"Name":"pt-svcb","Value":". alpn=h2 port=443","Priority":1,"Ttl":300}
+-> {
+  "Id": 37082432,
+  "Type": 13,
+  "Ttl": 300,
+  "Value": ". alpn=h2 port=443",
+  "Name": "pt-svcb",
+  "Weight": 0,
+  "Priority": 1,
+  "Port": 0,
+  "Flags": 0,
+  "Tag": "",
+  "Accelerated": false,
+  "AcceleratedPullZoneId": 0,
+  "LinkName": "",
+  "IPGeoLocationInfo": null,
+  "GeolocationInfo": null,
+  "MonitorStatus": 0,
+  "MonitorType": 0,
+  "GeolocationLatitude": 0,
+  "GeolocationLongitude": 0,
+  "EnviromentalVariables": [],
+  "LatencyZone": null,
+  "SmartRoutingType": 0,
+  "Disabled": false,
+  "Comment": null,
+  "AutoSslIssuance": true,
+  "AccelerationStatus": 0
+}
+
+### SVCB, registered newer key (ohttp)
+PUT /dnszone/<zone-id>/records
+{"Type":13,"Name":"pt-ohttp","Value":". alpn=h2 ohttp","Priority":1,"Ttl":300}
+-> {
+  "Id": 37082434,
+  "Type": 13,
+  "Ttl": 300,
+  "Value": ". alpn=h2 ohttp",
+  "Name": "pt-ohttp",
+  "Weight": 0,
+  "Priority": 1,
+  "Port": 0,
+  "Flags": 0,
+  "Tag": "",
+  "Accelerated": false,
+  "AcceleratedPullZoneId": 0,
+  "LinkName": "",
+  "IPGeoLocationInfo": null,
+  "GeolocationInfo": null,
+  "MonitorStatus": 0,
+  "MonitorType": 0,
+  "GeolocationLatitude": 0,
+  "GeolocationLongitude": 0,
+  "EnviromentalVariables": [],
+  "LatencyZone": null,
+  "SmartRoutingType": 0,
+  "Disabled": false,
+  "Comment": null,
+  "AutoSslIssuance": true,
+  "AccelerationStatus": 0
+}
+
+### SVCB, ohttp as key8
+PUT /dnszone/<zone-id>/records
+{"Type":13,"Name":"pt-key8","Value":". alpn=h2 key8","Priority":1,"Ttl":300}
+-> {
+  "Id": 37082435,
+  "Type": 13,
+  "Ttl": 300,
+  "Value": ". alpn=h2 key8",
+  "Name": "pt-key8",
+  "Weight": 0,
+  "Priority": 1,
+  "Port": 0,
+  "Flags": 0,
+  "Tag": "",
+  "Accelerated": false,
+  "AcceleratedPullZoneId": 0,
+  "LinkName": "",
+  "IPGeoLocationInfo": null,
+  "GeolocationInfo": null,
+  "MonitorStatus": 0,
+  "MonitorType": 0,
+  "GeolocationLatitude": 0,
+  "GeolocationLongitude": 0,
+  "EnviromentalVariables": [],
+  "LatencyZone": null,
+  "SmartRoutingType": 0,
+  "Disabled": false,
+  "Comment": null,
+  "AutoSslIssuance": true,
+  "AccelerationStatus": 0
+}
+
+### SVCB, private-use key (key65400)
+PUT /dnszone/<zone-id>/records
+{"Type":13,"Name":"pt-priv","Value":". alpn=h2 port=443 key65400=mcp","Priority":1,"Ttl":300}
+-> {
+  "Id": 37082436,
+  "Type": 13,
+  "Ttl": 300,
+  "Value": ". alpn=h2 port=443 key65400=mcp",
+  "Name": "pt-priv",
+  "Weight": 0,
+  "Priority": 1,
+  "Port": 0,
+  "Flags": 0,
+  "Tag": "",
+  "Accelerated": false,
+  "AcceleratedPullZoneId": 0,
+  "LinkName": "",
+  "IPGeoLocationInfo": null,
+  "GeolocationInfo": null,
+  "MonitorStatus": 0,
+  "MonitorType": 0,
+  "GeolocationLatitude": 0,
+  "GeolocationLongitude": 0,
+  "EnviromentalVariables": [],
+  "LatencyZone": null,
+  "SmartRoutingType": 0,
+  "Disabled": false,
+  "Comment": null,
+  "AutoSslIssuance": true,
+  "AccelerationStatus": 0
+}
+
+### SVCB, unregistered key by name (proto)
+PUT /dnszone/<zone-id>/records
+{"Type":13,"Name":"pt-proto","Value":". alpn=h2 port=443 proto=mcp","Priority":1,"Ttl":300}
+-> {
+  "error": {
+    "ErrorKey": "validation_error",
+    "Field": "value",
+    "Message": "Invalid key name: proto\r"
+  },
+  "status": 400
+}
+
+### wildcard SVCB with TargetName .
+PUT /dnszone/<zone-id>/records
+{"Type":13,"Name":"*.pt-wild","Value":". alpn=h2 port=443","Priority":1,"Ttl":300}
+-> {
+  "Id": 37082437,
+  "Type": 13,
+  "Ttl": 300,
+  "Value": ". alpn=h2 port=443",
+  "Name": "*.pt-wild",
+  "Weight": 0,
+  "Priority": 1,
+  "Port": 0,
+  "Flags": 0,
+  "Tag": "",
+  "Accelerated": false,
+  "AcceleratedPullZoneId": 0,
+  "LinkName": "",
+  "IPGeoLocationInfo": null,
+  "GeolocationInfo": null,
+  "MonitorStatus": 0,
+  "MonitorType": 0,
+  "GeolocationLatitude": 0,
+  "GeolocationLongitude": 0,
+  "EnviromentalVariables": [],
+  "LatencyZone": null,
+  "SmartRoutingType": 0,
+  "Disabled": false,
+  "Comment": null,
+  "AutoSslIssuance": true,
+  "AccelerationStatus": 0
+}
+
+### what the name server answers (one query each)
+dig @kiki.bunny.net pt-svcb.<zone> TYPE64 +norec +short
+   \# 16 000100000100030268320003000201BB
+dig @kiki.bunny.net pt-ohttp.<zone> TYPE64 +norec +short
+   \# 14 0001000001000302683200080000
+dig @kiki.bunny.net pt-key8.<zone> TYPE64 +norec +short
+dig @kiki.bunny.net pt-priv.<zone> TYPE64 +norec +short
+   \# 23 000100000100030268320003000201BBFF7800036D6370
+dig @kiki.bunny.net pt-proto.<zone> TYPE64 +norec +short
+dig @kiki.bunny.net anything.pt-wild.<zone> TYPE64 +norec +short
+   \# 16 000100000100030268320003000201BB
+dig @1.1.1.1 anything.pt-wild.<zone> TYPE64 +dnssec (flags line)
+   ; <<>> DiG 9.10.6 <<>> @1.1.1.1 anything.pt-wild.<zone> TYPE64 +dnssec
+   ;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+   ; EDNS: version: 0, flags: do; udp: 1232
+   ;anything.pt-wild.<zone>. IN TYPE64
+   anything.pt-wild.<zone>. 300 IN	TYPE64 \# 16 000100000100030268320003000201BB
+   anything.pt-wild.<zone>. 300 IN	RRSIG TYPE64 13 5 300 20261229071000 20261201064000 17676 <zone>. GHZuPKdj8QQEioog7AFscI7v60jezslzrl8OMrgmQagm6xNGs+kmf80n E5h3GAVi3d
+
+### cleanup
+deleted record 37082432
+deleted record 37082434
+deleted record 37082435
+deleted record 37082436
+deleted record 37082437
+pt-* records left in the zone: none
+retest at 2026-12-01T07:13:43Z
+key8 (no value) -> id 37082463
+key8 alone -> id 37082465
+control (alpn, port) -> id 37082466
+port written as key3=443 -> id 37082467
+-- after 30s
+kiki.bunny.net pt-key8: (no answer data)
+kiki.bunny.net pt-key8b: (no answer data)
+kiki.bunny.net pt-ctl: \# 16 000100000100030268320003000201BB
+kiki.bunny.net pt-k3: (no answer data)
+coco.bunny.net pt-key8: (no answer data)
+coco.bunny.net pt-key8b: (no answer data)
+coco.bunny.net pt-ctl: \# 16 000100000100030268320003000201BB
+coco.bunny.net pt-k3: (no answer data)
+-- after 60s
+kiki.bunny.net pt-key8: (no answer data)
+kiki.bunny.net pt-key8b: (no answer data)
+kiki.bunny.net pt-ctl: \# 16 000100000100030268320003000201BB
+kiki.bunny.net pt-k3: (no answer data)
+coco.bunny.net pt-key8: (no answer data)
+coco.bunny.net pt-key8b: (no answer data)
+coco.bunny.net pt-ctl: \# 16 000100000100030268320003000201BB
+coco.bunny.net pt-k3: (no answer data)
+-- status line for pt-key8 at kiki
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18546
+;; flags: qr aa tc; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+deleted 37082463
+deleted 37082465
+deleted 37082466
+deleted 37082467
+pt-* left: none
+numeric-key test at 2026-12-01T07:15:19Z
+key13 (unassigned, next after the assigned 0-12) -> accepted, id 3708252637082526
+key100 (unassigned) -> accepted, id 3708252737082527
+key65280 (first private-use) -> accepted, id 3708252837082528
+control -> accepted, id 3708253037082530
+kiki.bunny.net pt-k13: \# 23 000100000100030268320003000201BB000D00036D6370
+kiki.bunny.net pt-k100: \# 23 000100000100030268320003000201BB006400036D6370
+kiki.bunny.net pt-k65280: \# 23 000100000100030268320003000201BBFF0000036D6370
+kiki.bunny.net pt-ctl: \# 16 000100000100030268320003000201BB
+coco.bunny.net pt-k13: \# 23 000100000100030268320003000201BB000D00036D6370
+coco.bunny.net pt-k100: \# 23 000100000100030268320003000201BB006400036D6370
+coco.bunny.net pt-k65280: \# 23 000100000100030268320003000201BBFF0000036D6370
+coco.bunny.net pt-ctl: \# 16 000100000100030268320003000201BB
+deleted 37082526
+deleted 37082527
+deleted 37082528
+deleted 37082530
+pt-* left: none
+(display note: the "id" printed twice in the numeric-key test lines is a formatting slip in the test command; the record ids are 37082526, 37082527, 37082528, 37082530)

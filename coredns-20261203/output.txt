@@ -1,0 +1,289 @@
+run at 2026-12-03T06:56:48Z
+server: coredns/coredns:1.15.0 coredns/coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26
+        CoreDNS-1.15.0 linux/arm64, go1.27.3, a6fde3f 
+tools:  internetsystemsconsortium/bind9:9.20, DiG 9.20.31
+source records: triont/dawn-provider-tests at abcb7c140c77b2aefee4621ef2e6e8422dbe0809
+
+===== Part 1: the two zone files of the BIND test, unchanged =====
+
+### dnsaid.triont.com.zone  (sha256 cc124e3b272a243c878ce8fa1e5f0932a7341c26722e591bdf9c187a074f70e9)
+dig @127.0.0.1 +norec dan-test._agents.dnsaid.triont.com TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55585
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   dan-test._agents.dnsaid.triont.com. 60 IN TYPE65417 \# 90 010301010017001700200000726F75746535335F616363657074616E 63655F7465737468747470733A2F2F74696D6672617365722E636C6F 7564DC10E42AAC9FDFE9BBDF3F87755F919B0A5FB268E7D0469E53D5 88E130D1FC44
+   dnsaid.triont.com.	60	IN	NS	ns1.dnsaid.triont.com.
+dig @127.0.0.1 +norec _agents.dnsaid.triont.com TYPE65418
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 35916
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   _agents.dnsaid.triont.com. 60	IN	TYPE65418 \# 40 002400000864616E2D74657374075F6167656E747306646E73616964 067472696F6E7403636F6D00
+   dnsaid.triont.com.	60	IN	NS	ns1.dnsaid.triont.com.
+dig @127.0.0.1 +norec junk._agents.dnsaid.triont.com TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 24084
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   junk._agents.dnsaid.triont.com.	60 IN	TYPE65417 \# 1 00
+   dnsaid.triont.com.	60	IN	NS	ns1.dnsaid.triont.com.
+
+### svcb.dnsaid.triont.com.zone  (sha256 4b9c26efdb97bb7f99236dd80e67360c7b692de9a14d34fafa18fc4ca3c521d2)
+dig @127.0.0.1 +norec svcb-t2._agents.dnsaid.triont.com SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 21298
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   svcb-t2._agents.dnsaid.triont.com. 60 IN SVCB	1 mcp.dnsaid.triont.com. alpn="mcp" port=443 key65400="https://mcp.dnsaid.triont.com/cap.json"
+   dnsaid.triont.com.	60	IN	NS	ns1.dnsaid.triont.com.
+
+===== Part 2: the seven test records and four controls, one zone per record =====
+
+### d1-aidisca
+record: dan-test._agents.gcp.dnsaid.triont.com. 60 IN TYPE65417 \# 90 010301010017001700200000726F75746535335F616363657074616E63655F7465737468747470733A2F2F74696D6672617365722E636C6F7564DC10E42AAC9FDFE9BBDF3F87755F919B0A5FB268E7D0469E53D588E130D1FC44
+dig @127.0.0.1 +norec dan-test._agents.gcp.dnsaid.triont.com. TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 63438
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   dan-test._agents.gcp.dnsaid.triont.com.	60 IN TYPE65417	\# 90 010301010017001700200000726F75746535335F616363657074616E 63655F7465737468747470733A2F2F74696D6672617365722E636C6F 7564DC10E42AAC9FDFE9BBDF3F87755F919B0A5FB268E7D0469E53D5 88E130D1FC44
+   gcp.dnsaid.triont.com.	60	IN	NS	ns1.gcp.dnsaid.triont.com.
+
+### d2-aiindex
+record: _agents.gcp.dnsaid.triont.com. 60 IN TYPE65418 \# 40 002400000864616E2D74657374075F6167656E747306646E73616964067472696F6E7403636F6D00
+dig @127.0.0.1 +norec _agents.gcp.dnsaid.triont.com. TYPE65418
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27053
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   _agents.gcp.dnsaid.triont.com. 60 IN	TYPE65418 \# 40 002400000864616E2D74657374075F6167656E747306646E73616964 067472696F6E7403636F6D00
+   gcp.dnsaid.triont.com.	60	IN	NS	ns1.gcp.dnsaid.triont.com.
+
+### d3-dummy
+record: dan-dummy.gcp.dnsaid.triont.com. 60 IN TYPE65417 \# 1 00
+dig @127.0.0.1 +norec dan-dummy.gcp.dnsaid.triont.com. TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 38228
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   dan-dummy.gcp.dnsaid.triont.com. 60 IN	TYPE65417 \# 1 00
+   gcp.dnsaid.triont.com.	60	IN	NS	ns1.gcp.dnsaid.triont.com.
+
+### t1-control
+record: svcb-t1._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="mcp" port="443"
+dig @127.0.0.1 +norec svcb-t1._agents.gcp.dnsaid.triont.com. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2493
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   svcb-t1._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="mcp" port=443
+   gcp.dnsaid.triont.com.	60	IN	NS	ns1.gcp.dnsaid.triont.com.
+
+### t2-private-key
+record: svcb-t2._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="mcp" port="443" key65400="https://mcp.dnsaid.triont.com/cap.json"
+dig @127.0.0.1 +norec svcb-t2._agents.gcp.dnsaid.triont.com. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27915
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   svcb-t2._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="mcp" port=443 key65400="https://mcp.dnsaid.triont.com/cap.json"
+   gcp.dnsaid.triont.com.	60	IN	NS	ns1.gcp.dnsaid.triont.com.
+
+### t3-named-key
+record: svcb-t3._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="mcp" port="443" cap="https://mcp.dnsaid.triont.com/cap.json"
+   SERVER DID NOT START. Log:
+   plugin/file: failed to parse file "/z/zone.db" for origin gcp.dnsaid.triont.com. with error /z/zone.db: dns: bad SVCB key: "\"" at line: 7:141
+
+### t4-registered-newer-key
+record: svcb-t4._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="h2" ohttp
+dig @127.0.0.1 +norec svcb-t4._agents.gcp.dnsaid.triont.com. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 11779
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   svcb-t4._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="h2" key8
+   gcp.dnsaid.triont.com.	60	IN	NS	ns1.gcp.dnsaid.triont.com.
+
+### c1-no-default-alpn
+record: svcb-c1._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="h2" no-default-alpn
+dig @127.0.0.1 +norec svcb-c1._agents.gcp.dnsaid.triont.com. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 58255
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   svcb-c1._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="h2" no-default-alpn
+   gcp.dnsaid.triont.com.	60	IN	NS	ns1.gcp.dnsaid.triont.com.
+
+### c2-key8
+record: svcb-c2._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="h2" key8
+   SERVER DID NOT START. Log:
+   plugin/file: failed to parse file "/z/zone.db" for origin gcp.dnsaid.triont.com. with error /z/zone.db: dns: bad SVCB key: "key8" at line: 7:89
+
+### c3-ipv4hint
+record: svcb-c3._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="h2" ipv4hint="192.0.2.1"
+dig @127.0.0.1 +norec svcb-c3._agents.gcp.dnsaid.triont.com. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 61010
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   svcb-c3._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. alpn="h2" ipv4hint=192.0.2.1
+   gcp.dnsaid.triont.com.	60	IN	NS	ns1.gcp.dnsaid.triont.com.
+
+### c4-ohttp-alone
+record: svcb-c4._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. ohttp
+dig @127.0.0.1 +norec svcb-c4._agents.gcp.dnsaid.triont.com. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 19635
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   svcb-c4._agents.gcp.dnsaid.triont.com. 60 IN SVCB 1 mcp.dnsaid.triont.com. key8
+   gcp.dnsaid.triont.com.	60	IN	NS	ns1.gcp.dnsaid.triont.com.
+
+===== Part 3: the same two zone files, signed online (dnssec plugin) =====
+throwaway key made for this run: algorithm 13, Kdnsaid.triont.com.+013+27418
+
+### dnsaid.triont.com.zone, signed
+dig @127.0.0.1 +norec +dnssec dan-test._agents.dnsaid.triont.com TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55214
+   ;; flags: qr aa; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+   ; EDNS: version: 0, flags: do; udp: 1232
+   dan-test._agents.dnsaid.triont.com. 60 IN TYPE65417 \# 90 010301010017001700200000726F75746535335F616363657074616E 63655F7465737468747470733A2F2F74696D6672617365722E636C6F 7564DC10E42AAC9FDFE9BBDF3F87755F919B0A5FB268E7D0469E53D5 88E130D1FC44
+   dan-test._agents.dnsaid.triont.com. 60 IN RRSIG	TYPE65417 13 5 3600 20261211065746 20261203035746 27418 dnsaid.triont.com. REWBP2W54PHlN5hHB41RQ1Lsjiwvf7FvBdZu0McqaOx82toLRfwmcLPJ RyM5facUj/pBUAvwggI/aDy5IGFPFg==
+   dnsaid.triont.com.	60	IN	NS	ns1.dnsaid.triont.com.
+   dnsaid.triont.com.	60	IN	RRSIG	NS 13 3 3600 20261211065746 20261203035746 27418 dnsaid.triont.com. be0feGxkWqQU10Ubzg0O1cqgkOGfWLo42oUlgJvilsPpi6R1RuvGmoJs LtK01hUs7qyNRv77+odv4svTH9UzWw==
+delv @127.0.0.1 -a anchor.conf +root=dnsaid.triont.com dan-test._agents.dnsaid.triont.com TYPE65417
+   ; fully validated
+dig @127.0.0.1 +norec +dnssec _agents.dnsaid.triont.com TYPE65418
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 57594
+   ;; flags: qr aa; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+   ; EDNS: version: 0, flags: do; udp: 1232
+   _agents.dnsaid.triont.com. 60	IN	TYPE65418 \# 40 002400000864616E2D74657374075F6167656E747306646E73616964 067472696F6E7403636F6D00
+   _agents.dnsaid.triont.com. 60	IN	RRSIG	TYPE65418 13 4 3600 20261211065747 20261203035747 27418 dnsaid.triont.com. 3T/J9sozMfRAnp14vHYOsobska0qYuie1k19taMFTkv86Vx0CdOP7ufb FaUIDfzM2MxLJM44fKt4HjFnojsTKw==
+   dnsaid.triont.com.	60	IN	NS	ns1.dnsaid.triont.com.
+   dnsaid.triont.com.	60	IN	RRSIG	NS 13 3 3600 20261211065746 20261203035746 27418 dnsaid.triont.com. be0feGxkWqQU10Ubzg0O1cqgkOGfWLo42oUlgJvilsPpi6R1RuvGmoJs LtK01hUs7qyNRv77+odv4svTH9UzWw==
+delv @127.0.0.1 -a anchor.conf +root=dnsaid.triont.com _agents.dnsaid.triont.com TYPE65418
+   ; fully validated
+dig @127.0.0.1 +norec +dnssec junk._agents.dnsaid.triont.com TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 43575
+   ;; flags: qr aa; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+   ; EDNS: version: 0, flags: do; udp: 1232
+   junk._agents.dnsaid.triont.com.	60 IN	TYPE65417 \# 1 00
+   junk._agents.dnsaid.triont.com.	60 IN	RRSIG	TYPE65417 13 5 3600 20261211065749 20261203035749 27418 dnsaid.triont.com. oRHvEFgmfwkq7k8RwmODrHOLZ2Xg/Z8l15em9tCFuBct6L/LeqDxBATT 0BlIurvzPIOy7jeT4dDKrgtHnLMrVg==
+   dnsaid.triont.com.	60	IN	NS	ns1.dnsaid.triont.com.
+   dnsaid.triont.com.	60	IN	RRSIG	NS 13 3 3600 20261211065746 20261203035746 27418 dnsaid.triont.com. be0feGxkWqQU10Ubzg0O1cqgkOGfWLo42oUlgJvilsPpi6R1RuvGmoJs LtK01hUs7qyNRv77+odv4svTH9UzWw==
+delv @127.0.0.1 -a anchor.conf +root=dnsaid.triont.com junk._agents.dnsaid.triont.com TYPE65417
+   ; fully validated
+
+### svcb.dnsaid.triont.com.zone, signed
+dig @127.0.0.1 +norec +dnssec svcb-t2._agents.dnsaid.triont.com SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 51105
+   ;; flags: qr aa; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+   ; EDNS: version: 0, flags: do; udp: 1232
+   svcb-t2._agents.dnsaid.triont.com. 60 IN SVCB	1 mcp.dnsaid.triont.com. alpn="mcp" port=443 key65400="https://mcp.dnsaid.triont.com/cap.json"
+   svcb-t2._agents.dnsaid.triont.com. 60 IN RRSIG	SVCB 13 5 3600 20261211065753 20261203035753 27418 dnsaid.triont.com. y2hXHoNFmcYGKVBgBCVBE4Kq57sJnM/ZhhMgSgmrqyDsZoAOCCouAYeY +a8lhyGzd/RQ+Lrm5SqML9sSPD21Eg==
+   dnsaid.triont.com.	60	IN	NS	ns1.dnsaid.triont.com.
+   dnsaid.triont.com.	60	IN	RRSIG	NS 13 3 3600 20261211065753 20261203035753 27418 dnsaid.triont.com. DUkJ/4IGAE9rxs1TLm2eEFY01Rm3+S8pn80hhJ5SmbR3Mkx19b7CWX85 W3wOqq/bUCR/cs5tXTdlleM1w3NZiA==
+delv @127.0.0.1 -a anchor.conf +root=dnsaid.triont.com svcb-t2._agents.dnsaid.triont.com SVCB
+   ; fully validated
+
+===== Part 4: further SVCB key forms and wildcards (records written for this test) =====
+
+### a1-unassigned-key13
+record: a1._agents.dawn-test.example. 60 IN SVCB 1 mcp.dawn-test.example. alpn="mcp" port="443" key13="mcp"
+dig @127.0.0.1 +norec a1._agents.dawn-test.example. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 45776
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   a1._agents.dawn-test.example. 60 IN	SVCB	1 mcp.dawn-test.example. alpn="mcp" port=443 key13="mcp"
+   dawn-test.example.	60	IN	NS	ns1.dawn-test.example.
+
+### a2-unassigned-key100
+record: a2._agents.dawn-test.example. 60 IN SVCB 1 mcp.dawn-test.example. alpn="mcp" port="443" key100="mcp"
+dig @127.0.0.1 +norec a2._agents.dawn-test.example. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 21877
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   a2._agents.dawn-test.example. 60 IN	SVCB	1 mcp.dawn-test.example. alpn="mcp" port=443 key100="mcp"
+   dawn-test.example.	60	IN	NS	ns1.dawn-test.example.
+
+### a3-name-proto
+record: a3._agents.dawn-test.example. 60 IN SVCB 1 mcp.dawn-test.example. alpn="h2" port="443" proto="mcp"
+   SERVER DID NOT START. Log:
+   plugin/file: failed to parse file "/z/zone.db" for origin dawn-test.example. with error /z/zone.db: dns: bad SVCB key: "\"" at line: 7:98
+
+### a4-port-as-key3
+record: a4._agents.dawn-test.example. 60 IN SVCB 1 mcp.dawn-test.example. alpn="h2" key3="443"
+   SERVER DID NOT START. Log:
+   plugin/file: failed to parse file "/z/zone.db" for origin dawn-test.example. with error /z/zone.db: dns: bad SVCB key: "\"" at line: 7:86
+
+### a5-wildcard-type65417
+record: *._agents.dawn-test.example. 60 IN TYPE65417 \# 1 00
+dig @127.0.0.1 +norec anything._agents.dawn-test.example. TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52540
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   anything._agents.dawn-test.example. 60 IN TYPE65417 \# 1 00
+   dawn-test.example.	60	IN	NS	ns1.dawn-test.example.
+
+### a6-wildcard-svcb
+record: *._agents.dawn-test.example. 60 IN SVCB 1 . alpn="h2" port="443" key65400="mcp"
+dig @127.0.0.1 +norec anything._agents.dawn-test.example. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 34989
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+   anything._agents.dawn-test.example. 60 IN SVCB	1 . alpn="h2" port=443 key65400="mcp"
+   dawn-test.example.	60	IN	NS	ns1.dawn-test.example.
+
+===== Part 5: answers computed per name (template plugin), no zone file =====
+
+### template-1-type-by-name.Corefile
+   SERVER DID NOT START. Log:
+   plugin/template: /z/Corefile:2 - Error during parsing: invalid RR class TYPE65417
+
+### template-2-any.Corefile
+dig @127.0.0.1 +norec amber-fox-4729._agents.dawn-test.example. TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 28811
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+   amber-fox-4729._agents.dawn-test.example. 60 IN	TYPE65417 \# 14 616D6265722D666F782D34373239
+dig @127.0.0.1 +norec other-name-1._agents.dawn-test.example. TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 45004
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+   other-name-1._agents.dawn-test.example.	60 IN TYPE65417	\# 12 6F746865722D6E616D652D31
+dig @127.0.0.1 +norec amber-fox-4729._agents.dawn-test.example. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 35716
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+   amber-fox-4729._agents.dawn-test.example. 60 IN	TYPE65417 \# 14 616D6265722D666F782D34373239
+dig @127.0.0.1 +norec amber-fox-4729._agents.dawn-test.example. TXT
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 37198
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+   amber-fox-4729._agents.dawn-test.example. 60 IN	TYPE65417 \# 14 616D6265722D666F782D34373239
+dig @127.0.0.1 +norec amber-fox-4729._agents.dawn-test.example. TYPE65418
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 17575
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+   amber-fox-4729._agents.dawn-test.example. 60 IN	TYPE65417 \# 14 616D6265722D666F782D34373239
+dig @127.0.0.1 +norec not_a_valid_name._agents.dawn-test.example. TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 16331
+   ;; flags: qr; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+### template-3-view.Corefile
+dig @127.0.0.1 +norec amber-fox-4729._agents.dawn-test.example. TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 57979
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+   amber-fox-4729._agents.dawn-test.example. 60 IN	TYPE65417 \# 14 616D6265722D666F782D34373239
+dig @127.0.0.1 +norec other-name-1._agents.dawn-test.example. TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 23372
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+   other-name-1._agents.dawn-test.example.	60 IN TYPE65417	\# 12 6F746865722D6E616D652D31
+dig @127.0.0.1 +norec amber-fox-4729._agents.dawn-test.example. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2013
+   ;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+   amber-fox-4729._agents.dawn-test.example. 60 IN	SVCB 1 amber-fox-4729.dawn-test.example. alpn="mcp" port=443 key65400="https://amber-fox-4729.dawn-test.example/cap.json"
+dig @127.0.0.1 +norec amber-fox-4729._agents.dawn-test.example. TXT
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 3339
+   ;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+   dawn-test.example.	60	IN	SOA	ns1.dawn-test.example. hostmaster.dawn-test.example. 1 3600 600 86400 60
+dig @127.0.0.1 +norec amber-fox-4729._agents.dawn-test.example. TYPE65418
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 51337
+   ;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+   dawn-test.example.	60	IN	SOA	ns1.dawn-test.example. hostmaster.dawn-test.example. 1 3600 600 86400 60
+dig @127.0.0.1 +norec not_a_valid_name._agents.dawn-test.example. TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 10199
+   ;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+   dawn-test.example.	60	IN	SOA	ns1.dawn-test.example. hostmaster.dawn-test.example. 1 3600 600 86400 60
+
+### template-4-view-signed.Corefile
+dig @127.0.0.1 +norec +dnssec amber-fox-4729._agents.dawn-test.example. TYPE65417
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55610
+   ;; flags: qr aa; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+   ; EDNS: version: 0, flags: do; udp: 1232
+   amber-fox-4729._agents.dawn-test.example. 60 IN	TYPE65417 \# 14 616D6265722D666F782D34373239
+   amber-fox-4729._agents.dawn-test.example. 60 IN	RRSIG TYPE65417 13 4 3600 20261211065830 20261203035830 61956 dawn-test.example. 6jINiJ8ge8I1RysjV7VZ73wSnSJ4Kt+UNQigCUfJS44h+kZqFSbiUXrP 9AbVQIv1zoW36Xi/oe/9icOg/cSW2g==
+delv @127.0.0.1 -a anchor.conf +root=dawn-test.example amber-fox-4729._agents.dawn-test.example. TYPE65417
+   ; fully validated
+dig @127.0.0.1 +norec +dnssec amber-fox-4729._agents.dawn-test.example. SVCB
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 39652
+   ;; flags: qr aa; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+   ; EDNS: version: 0, flags: do; udp: 1232
+   amber-fox-4729._agents.dawn-test.example. 60 IN	SVCB 1 amber-fox-4729.dawn-test.example. alpn="mcp" port=443 key65400="https://amber-fox-4729.dawn-test.example/cap.json"
+   amber-fox-4729._agents.dawn-test.example. 60 IN	RRSIG SVCB 13 4 3600 20261211065831 20261203035831 61956 dawn-test.example. Ub1U8m6ZddD8K4Trgu3zylkdwhwZ7Ca5AwWfBo6+lbSRvlX3wtP6+NtU f3aCfR9vLlGuuhnmgQun8ovFYJTMgA==
+delv @127.0.0.1 -a anchor.conf +root=dawn-test.example amber-fox-4729._agents.dawn-test.example. SVCB
+   ; fully validated
+delv @127.0.0.1 -a anchor.conf +root=dawn-test.example amber-fox-4729._agents.dawn-test.example. TXT
+   ;; resolution failed: ncache nxrrset
+   ; negative response, fully validated
+   ; amber-fox-4729._agents.dawn-test.example. 60 IN	\-TXT ;-$NXRRSET
+   ; dawn-test.example. SOA ns1.dawn-test.example. hostmaster.dawn-test.example. 1 3600 600 86400 60
+   ; dawn-test.example. RRSIG SOA ...
+   ; amber-fox-4729._agents.dawn-test.example. RRSIG NSEC ...
+   ; amber-fox-4729._agents.dawn-test.example. NSEC \000.amber-fox-4729._agents.dawn-test.example. A HINFO AAAA LOC SRV CERT SSHFP RRSIG NSEC TLSA HIP OPENPGPKEY SPF
