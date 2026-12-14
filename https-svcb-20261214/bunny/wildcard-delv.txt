@@ -1,0 +1,20 @@
+== delv @1.1.1.1
+; fully validated
+bartender.<zone>. 300	IN	HTTPS	1 . alpn="h2"
+bartender.<zone>. 300	IN	RRSIG	HTTPS 13 4 300 20270110192000 20261213185000 7652 <zone>. Z2t0dY5VUKKz/VXUl9yxwvrWsrU8DcI+otnkTeeanqgZF4XZx7VkpGRB 1fVQtf4U7Btu6jMHiokBrlsRrQJKRg==
+== delv @8.8.8.8
+; fully validated
+bartender.<zone>. 300	IN	HTTPS	1 . alpn="h2"
+bartender.<zone>. 300	IN	RRSIG	HTTPS 13 4 300 20270110192000 20261213185000 7652 <zone>. f+ZaESNkWV1xBayBpOoFdSwjKL8Rxt3E7lOJLEn+a0D+NGgDHDrnNQ6K WLtOno5tE0pl8B/fs5FQVXI5rZM3WA==
+== delv @9.9.9.9
+; fully validated
+bartender.<zone>. 300	IN	HTTPS	1 . alpn="h2"
+bartender.<zone>. 300	IN	RRSIG	HTTPS 13 4 300 20270110192000 20261213185000 7652 <zone>. ni4GZCCLRGWABaVf5o7LQ7XlQ0ngerenUVPv+cflBIB7DAumDad+kEOQ A3hlKCBFH1VHHdvMJ56MCuszD4lXMA==
+== delv @1.1.1.1 _agents
+; fully validated
+_agents.bartender.<zone>. 300 IN HTTPS	1 . alpn="h2"
+_agents.bartender.<zone>. 300 IN RRSIG	HTTPS 13 5 300 20270110192000 20261213185000 7652 <zone>. 0hGTSz8RE2z4d/LfDtsgU87fMuaUE+DFHFfuyMAMI5VH2VTgGLxqCLEp U6k+o8SmoNbMyD8jZHZMJswcIAZPrg==
+== delv @1.1.1.1 TXT nodata
+;; resolution failed: ncache nxrrset
+; negative response, fully validated
+; bartender.<zone>. 900	IN	\-TXT	;-$NXRRSET

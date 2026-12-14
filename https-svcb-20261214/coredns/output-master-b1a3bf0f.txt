@@ -1,0 +1,36 @@
+HTTPS and SVCB records from CoreDNS signing online, behind Unbound (default settings)
+run at 2026-12-14T11:22:46Z
+server: binary given on the command line, sha256 d440ad2c4f9b734041f61572a6f2820d581d6e0b561cdec44b636e063a7a252f, CoreDNS-1.15.0 linux/amd64, go1.27.5,  
+resolver: Version 1.25.2, trust anchors for both zones, aggressive-nsec left at its default
+
+== file.example
+1. Straight from CoreDNS (TXT has no data: the NSEC shows which types the server says exist)
+  agent1.file.example          HTTPS  NOERROR [qr aa]  HTTPS 1 . alpn="h2"  NS ns1.file.example. RRSIG(HTTPS) RRSIG(NS)
+  _agents.agent1.file.example  SVCB   NOERROR [qr aa]  SVCB 1 agent1.file.example. alpn="h2" port=443  NS ns1.file.example. RRSIG(SVCB) RRSIG(NS)
+  agent1.file.example          TXT    NOERROR [qr aa]  NSEC \000.agent1.file.example. A PTR HINFO MX AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA RRSIG(SOA) RRSIG(NSEC)
+  _agents.agent1.file.example  TXT    NOERROR [qr aa]  NSEC \000._agents.agent1.file.example. A PTR HINFO MX AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA RRSIG(SOA) RRSIG(NSEC)
+
+== calc.example
+1. Straight from CoreDNS (TXT has no data: the NSEC shows which types the server says exist)
+  agent1.calc.example          HTTPS  NOERROR [qr aa]  HTTPS 1 . alpn="h2" RRSIG(HTTPS)
+  _agents.agent1.calc.example  SVCB   NOERROR [qr aa]  SVCB 1 agent1.calc.example. alpn="h2" port=443 RRSIG(SVCB)
+  agent1.calc.example          TXT    NOERROR [qr aa]  NSEC \000.agent1.calc.example. A PTR HINFO MX AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA RRSIG(SOA) RRSIG(NSEC)
+  _agents.agent1.calc.example  TXT    NOERROR [qr aa]  NSEC \000._agents.agent1.calc.example. A PTR HINFO MX AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA RRSIG(SOA) RRSIG(NSEC)
+
+== file.example through Unbound, in this order: a type with no data first, then the record that exists
+  agent1.file.example          TXT    NOERROR [qr rd ra ad]  NSEC \000.agent1.file.example. A PTR HINFO MX AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA RRSIG(SOA) RRSIG(NSEC)
+  agent1.file.example          HTTPS  NOERROR [qr rd ra ad]  HTTPS 1 . alpn="h2" RRSIG(HTTPS)
+  _agents.agent1.file.example  TXT    NOERROR [qr rd ra ad]  NSEC \000._agents.agent1.file.example. A PTR HINFO MX AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA RRSIG(SOA) RRSIG(NSEC)
+  _agents.agent1.file.example  SVCB   NOERROR [qr rd ra ad]  SVCB 1 agent1.file.example. alpn="h2" port=443 RRSIG(SVCB)
+  HTTPS queries for agent1.file.example that reached CoreDNS: 1 of 1
+  SVCB queries for _agents.agent1.file.example that reached CoreDNS: 1 of 1
+
+== calc.example through Unbound, in this order: a type with no data first, then the record that exists
+  agent1.calc.example          TXT    NOERROR [qr rd ra ad]  NSEC \000.agent1.calc.example. A PTR HINFO MX AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA RRSIG(SOA) RRSIG(NSEC)
+  agent1.calc.example          HTTPS  NOERROR [qr rd ra ad]  HTTPS 1 . alpn="h2" RRSIG(HTTPS)
+  _agents.agent1.calc.example  TXT    NOERROR [qr rd ra ad]  NSEC \000._agents.agent1.calc.example. A PTR HINFO MX AAAA LOC SRV NAPTR CERT SSHFP RRSIG NSEC TLSA SMIMEA HIP OPENPGPKEY SVCB HTTPS SPF URI CAA RRSIG(SOA) RRSIG(NSEC)
+  _agents.agent1.calc.example  SVCB   NOERROR [qr rd ra ad]  SVCB 1 agent1.calc.example. alpn="h2" port=443 RRSIG(SVCB)
+  HTTPS queries for agent1.calc.example that reached CoreDNS: 1 of 1
+  SVCB queries for _agents.agent1.calc.example that reached CoreDNS: 1 of 1
+
+CoreDNS errors in its log:

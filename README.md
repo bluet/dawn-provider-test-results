@@ -46,7 +46,10 @@ With DNSSEC:
   more types in the list answered SVCB everywhere, but `TYPE65417` was still denied once through
   Google: a private-use type cannot be in a fixed list.
 - The type list is reported upstream as https://github.com/coredns/coredns/issues/8868 (by
-  another user, for MX).
+  another user, for MX). Update, 14 December 2026: fixed in CoreDNS master by
+  https://github.com/coredns/coredns/pull/8869 (MX) and https://github.com/coredns/coredns/pull/8884
+  (SVCB, HTTPS, CAA and other types), merged on 11 and 13 December; not in a release yet. Tested in
+  `https-svcb-20261214/`.
 
 Answers computed from the query name, on CoreDNS (`template` plugin, no zone file):
 
@@ -61,6 +64,7 @@ Answers computed from the query name, on CoreDNS (`template` plugin, no zone fil
 |---|---|
 | `bunny-20261201/` | bunny.net DNS through its API, on a public DNSSEC-signed zone |
 | `coredns-20261203/` | CoreDNS 1.15.0 in Docker: the zone files and test records of `triont/dawn-provider-tests`, unsigned and signed, computed answers, and one resolver in front |
+| `https-svcb-20261214/` | HTTPS at an agent hostname and SVCB at `_agents.<agent>`, on zones that answer every name from a wildcard or from code: bunny.net (a static wildcard HTTPS beside a DNS script) and CoreDNS (zone file and `template`, 1.15.0 next to master with the fix), one resolver in front |
 
 Each folder has a `README.txt` with the commands used, the results and what was not tested.
 
@@ -82,7 +86,7 @@ on that provider; put its name and id into the script.
 
 ## Not tested
 
-Other providers and other servers (Knot, NSD, PowerDNS), HTTPS records, zone transfer, the
+Other providers and other servers (Knot, NSD, PowerDNS), HTTPS records with keys other than `alpn`, zone transfer, the
 `TYPE65418` record behind public resolvers (the second public run covered `TYPE65417`), and a
 DAN or DNS-AID client run against these servers.
 

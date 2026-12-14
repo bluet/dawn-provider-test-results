@@ -1,0 +1,42 @@
+== @91.200.176.1 bartender.pz.<zone> A
+status NOERROR
+bartender.pz.<zone>. 35 IN	A	192.169.120.162
+== @91.200.176.1 bartender.pz.<zone> AAAA
+status NOERROR
+bartender.pz.<zone>. 900 IN	NSEC	\000.bartender.pz.<zone>. A MX TXT RRSIG NSEC SVCB HTTPS
+== @91.200.176.1 bartender.pz.<zone> HTTPS
+status NOERROR
+bartender.pz.<zone>. 900 IN	NSEC	\000.bartender.pz.<zone>. A MX TXT AAAA RRSIG NSEC SVCB
+== @91.200.176.1 bartender.pz.<zone> SVCB
+status NOERROR
+bartender.pz.<zone>. 300 IN	SVCB	1 . alpn="h2" port=443
+== @91.200.176.1 bartender.pz.<zone> TXT
+status NOERROR
+bartender.pz.<zone>. 900 IN	NSEC	\000.bartender.pz.<zone>. A MX AAAA RRSIG NSEC SVCB HTTPS
+== @91.200.176.1 _agents.bartender.pz.<zone> HTTPS
+status NOERROR
+_agents.bartender.pz.<zone>. 900 IN NSEC \000._agents.bartender.pz.<zone>. A MX TXT AAAA RRSIG NSEC SVCB
+== @91.200.176.1 a.b.pz.<zone> HTTPS
+status NOERROR
+a.b.pz.<zone>.	900	IN	NSEC	\000.a.b.pz.<zone>. A MX TXT AAAA RRSIG NSEC SVCB
+== @109.104.147.1 bartender.pz.<zone> A
+status NOERROR
+bartender.pz.<zone>. 35 IN	A	192.169.120.162
+== @109.104.147.1 bartender.pz.<zone> AAAA
+status NOERROR
+bartender.pz.<zone>. 900 IN	NSEC	\000.bartender.pz.<zone>. A MX TXT RRSIG NSEC SVCB HTTPS
+== @109.104.147.1 bartender.pz.<zone> HTTPS
+status NOERROR
+bartender.pz.<zone>. 900 IN	NSEC	\000.bartender.pz.<zone>. A MX TXT AAAA RRSIG NSEC SVCB
+== @109.104.147.1 bartender.pz.<zone> SVCB
+status NOERROR
+bartender.pz.<zone>. 300 IN	SVCB	1 . alpn="h2" port=443
+== @109.104.147.1 bartender.pz.<zone> TXT
+status NOERROR
+bartender.pz.<zone>. 900 IN	NSEC	\000.bartender.pz.<zone>. A MX AAAA RRSIG NSEC SVCB HTTPS
+== @109.104.147.1 _agents.bartender.pz.<zone> HTTPS
+status NOERROR
+_agents.bartender.pz.<zone>. 900 IN NSEC \000._agents.bartender.pz.<zone>. A MX TXT AAAA RRSIG NSEC SVCB
+== @109.104.147.1 a.b.pz.<zone> HTTPS
+status NOERROR
+a.b.pz.<zone>.	900	IN	NSEC	\000.a.b.pz.<zone>. A MX TXT AAAA RRSIG NSEC SVCB

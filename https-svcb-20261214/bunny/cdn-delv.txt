@@ -1,0 +1,18 @@
+== delv @1.1.1.1 bartender.pz HTTPS
+; fully validated
+bartender.pz.<zone>. 300 IN	HTTPS	1 . alpn="h2"
+== delv @1.1.1.1 bartender.pz A
+; fully validated
+bartender.pz.<zone>. 35 IN	A	192.169.120.162
+== delv @8.8.8.8 bartender.pz HTTPS
+; fully validated
+bartender.pz.<zone>. 300 IN	HTTPS	1 . alpn="h2"
+== delv @8.8.8.8 bartender.pz A
+; fully validated
+bartender.pz.<zone>. 35 IN	A	192.169.120.162
+== delv @9.9.9.9 bartender.pz HTTPS
+; fully validated
+bartender.pz.<zone>. 300 IN	HTTPS	1 . alpn="h2"
+== delv @9.9.9.9 bartender.pz A
+; fully validated
+bartender.pz.<zone>. 35 IN	A	138.199.46.65
