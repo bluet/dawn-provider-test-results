@@ -1,0 +1,45 @@
+README.md
+  s_4b90615a19d8fe::t_e59a6ecc450151 49-52,67,89
+https-svcb-20261214/README.txt
+  s_4b90615a19d8fe::t_03f57f71904946 1-86
+https-svcb-20261214/bunny/cdn-delv.txt
+  s_4b90615a19d8fe::t_4f2064c2b72d28 1-18
+https-svcb-20261214/bunny/cdn-script-only.txt
+  s_4b90615a19d8fe::t_56350bf77e9735 1-42
+https-svcb-20261214/bunny/cdn-script-plus-https.txt
+  s_4b90615a19d8fe::t_b9a13a056d7e72 1-42
+https-svcb-20261214/bunny/dns-script-cdn.js
+  s_4b90615a19d8fe::t_0b924e572cd04a 1-15
+https-svcb-20261214/bunny/query-cdn.sh
+  s_4b90615a19d8fe::t_5445f4f9872c53 1-9
+https-svcb-20261214/bunny/query-wildcard.sh
+  s_4b90615a19d8fe::t_562e7eab4e62a8 1-10
+https-svcb-20261214/bunny/wildcard-beside-script.txt
+  s_4b90615a19d8fe::t_884c18efb51de3 1-102
+https-svcb-20261214/bunny/wildcard-delv.txt
+  s_4b90615a19d8fe::t_18241d2e43e6ac 1-20
+https-svcb-20261214/coredns/https-svcb-check.sh
+  s_4b90615a19d8fe::t_7813ccad6452d9 1-122
+https-svcb-20261214/coredns/output-coredns-1.15.0.txt
+  s_4b90615a19d8fe::t_bb3171600a9221 1-36
+https-svcb-20261214/coredns/output-master-b1a3bf0f.txt
+  s_4b90615a19d8fe::t_762d3d44a65c16 1-36
+https-svcb-20261214/coredns/unbound.Dockerfile
+  s_4b90615a19d8fe::t_54e1e7044202c7 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "60f8ce111884be743c38a8d2f90a9aa65895354f",
+  "prompts": {},
+  "sessions": {
+    "s_4b90615a19d8fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c36976e0-42f0-4ef3-96f2-f86477b27440",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "BlueT - Matthew Lien - 練喆明 <BlueT@BlueT.org>"
+    }
+  }
+}
