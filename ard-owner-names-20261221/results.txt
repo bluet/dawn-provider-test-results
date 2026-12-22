@@ -1,0 +1,336 @@
+# bind: BIND 9.20.31
+bind     noindex    _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     noindex    _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+bind     noindex    _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     noindex    _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     noindex    _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     noindex    _ard._tcp         PTR   NOERROR   
+bind     noindex    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     noindex    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     noindex    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     noindex    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     noindex    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     withindex  _index._agents    SVCB  NOERROR   
+bind     withindex  _index._agents    TXT   NOERROR   TXT "agents=example:a2a";
+bind     withindex  _entries._agents  SVCB  NXDOMAIN  
+bind     withindex  _search._agents   SVCB  NXDOMAIN  
+bind     withindex  _agents           SVCB  NOERROR   
+bind     withindex  _ard._tcp         PTR   NOERROR   
+bind     withindex  zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     withindex  _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     withindex  agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     withindex  agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     withindex  _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     sibling    _index._agents    SVCB  NXDOMAIN  
+bind     sibling    _index._agents    TXT   NXDOMAIN  
+bind     sibling    _entries._agents  SVCB  NXDOMAIN  
+bind     sibling    _search._agents   SVCB  NXDOMAIN  
+bind     sibling    _agents           SVCB  NOERROR   
+bind     sibling    _ard._tcp         PTR   NOERROR   
+bind     sibling    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     sibling    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     sibling    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     sibling    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     sibling    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     atagents   _index._agents    SVCB  NXDOMAIN  
+bind     atagents   _index._agents    TXT   NXDOMAIN  
+bind     atagents   _entries._agents  SVCB  NXDOMAIN  
+bind     atagents   _search._agents   SVCB  NXDOMAIN  
+bind     atagents   _agents           SVCB  NOERROR   
+bind     atagents   _ard._tcp         PTR   NOERROR   
+bind     atagents   zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     atagents   _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     atagents   agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     atagents   agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     atagents   _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     hostagents _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     hostagents _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+bind     hostagents _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     hostagents _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     hostagents _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     hostagents _ard._tcp         PTR   NOERROR   
+bind     hostagents zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     hostagents _index._agents.agent1 SVCB  NXDOMAIN  
+bind     hostagents agent1            SVCB  NOERROR   
+bind     hostagents agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+bind     hostagents _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+# knot: Knot DNS 3.6.3
+knot     noindex    _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     noindex    _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+knot     noindex    _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     noindex    _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     noindex    _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     noindex    _ard._tcp         PTR   NOERROR   
+knot     noindex    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     noindex    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     noindex    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     noindex    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     noindex    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     withindex  _index._agents    SVCB  NOERROR   
+knot     withindex  _index._agents    TXT   NOERROR   TXT "agents=example:a2a";
+knot     withindex  _entries._agents  SVCB  NXDOMAIN  
+knot     withindex  _search._agents   SVCB  NXDOMAIN  
+knot     withindex  _agents           SVCB  NOERROR   
+knot     withindex  _ard._tcp         PTR   NOERROR   
+knot     withindex  zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     withindex  _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     withindex  agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     withindex  agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     withindex  _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     sibling    _index._agents    SVCB  NXDOMAIN  
+knot     sibling    _index._agents    TXT   NXDOMAIN  
+knot     sibling    _entries._agents  SVCB  NXDOMAIN  
+knot     sibling    _search._agents   SVCB  NXDOMAIN  
+knot     sibling    _agents           SVCB  NOERROR   
+knot     sibling    _ard._tcp         PTR   NOERROR   
+knot     sibling    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     sibling    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     sibling    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     sibling    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     sibling    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     atagents   _index._agents    SVCB  NXDOMAIN  
+knot     atagents   _index._agents    TXT   NXDOMAIN  
+knot     atagents   _entries._agents  SVCB  NXDOMAIN  
+knot     atagents   _search._agents   SVCB  NXDOMAIN  
+knot     atagents   _agents           SVCB  NOERROR   
+knot     atagents   _ard._tcp         PTR   NOERROR   
+knot     atagents   zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     atagents   _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     atagents   agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     atagents   agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     atagents   _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     hostagents _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     hostagents _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+knot     hostagents _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     hostagents _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     hostagents _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     hostagents _ard._tcp         PTR   NOERROR   
+knot     hostagents zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     hostagents _index._agents.agent1 SVCB  NXDOMAIN  
+knot     hostagents agent1            SVCB  NOERROR   
+knot     hostagents agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+knot     hostagents _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+# nsd: NSD 4.11.1
+nsd      noindex    _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      noindex    _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+nsd      noindex    _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      noindex    _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      noindex    _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      noindex    _ard._tcp         PTR   NOERROR   
+nsd      noindex    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      noindex    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      noindex    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      noindex    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      noindex    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      withindex  _index._agents    SVCB  NOERROR   
+nsd      withindex  _index._agents    TXT   NOERROR   TXT "agents=example:a2a";
+nsd      withindex  _entries._agents  SVCB  NXDOMAIN  
+nsd      withindex  _search._agents   SVCB  NXDOMAIN  
+nsd      withindex  _agents           SVCB  NOERROR   
+nsd      withindex  _ard._tcp         PTR   NOERROR   
+nsd      withindex  zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      withindex  _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      withindex  agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      withindex  agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      withindex  _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      sibling    _index._agents    SVCB  NXDOMAIN  
+nsd      sibling    _index._agents    TXT   NXDOMAIN  
+nsd      sibling    _entries._agents  SVCB  NXDOMAIN  
+nsd      sibling    _search._agents   SVCB  NXDOMAIN  
+nsd      sibling    _agents           SVCB  NOERROR   
+nsd      sibling    _ard._tcp         PTR   NOERROR   
+nsd      sibling    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      sibling    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      sibling    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      sibling    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      sibling    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      atagents   _index._agents    SVCB  NXDOMAIN  
+nsd      atagents   _index._agents    TXT   NXDOMAIN  
+nsd      atagents   _entries._agents  SVCB  NXDOMAIN  
+nsd      atagents   _search._agents   SVCB  NXDOMAIN  
+nsd      atagents   _agents           SVCB  NOERROR   
+nsd      atagents   _ard._tcp         PTR   NOERROR   
+nsd      atagents   zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      atagents   _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      atagents   agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      atagents   agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      atagents   _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      hostagents _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      hostagents _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+nsd      hostagents _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      hostagents _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      hostagents _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      hostagents _ard._tcp         PTR   NOERROR   
+nsd      hostagents zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      hostagents _index._agents.agent1 SVCB  NXDOMAIN  
+nsd      hostagents agent1            SVCB  NOERROR   
+nsd      hostagents agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+nsd      hostagents _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+# pdns49: PowerDNS Authoritative Server 4.9.21
+pdns49   noindex    _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   noindex    _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+pdns49   noindex    _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   noindex    _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   noindex    _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   noindex    _ard._tcp         PTR   NOERROR   
+pdns49   noindex    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   noindex    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   noindex    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   noindex    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   noindex    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   withindex  _index._agents    SVCB  NOERROR   
+pdns49   withindex  _index._agents    TXT   NOERROR   TXT "agents=example:a2a";
+pdns49   withindex  _entries._agents  SVCB  NXDOMAIN  
+pdns49   withindex  _search._agents   SVCB  NXDOMAIN  
+pdns49   withindex  _agents           SVCB  NOERROR   
+pdns49   withindex  _ard._tcp         PTR   NOERROR   
+pdns49   withindex  zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   withindex  _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   withindex  agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   withindex  agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   withindex  _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   sibling    _index._agents    SVCB  NXDOMAIN  
+pdns49   sibling    _index._agents    TXT   NXDOMAIN  
+pdns49   sibling    _entries._agents  SVCB  NXDOMAIN  
+pdns49   sibling    _search._agents   SVCB  NXDOMAIN  
+pdns49   sibling    _agents           SVCB  NOERROR   
+pdns49   sibling    _ard._tcp         PTR   NOERROR   
+pdns49   sibling    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   sibling    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   sibling    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   sibling    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   sibling    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   atagents   _index._agents    SVCB  NXDOMAIN  
+pdns49   atagents   _index._agents    TXT   NXDOMAIN  
+pdns49   atagents   _entries._agents  SVCB  NXDOMAIN  
+pdns49   atagents   _search._agents   SVCB  NXDOMAIN  
+pdns49   atagents   _agents           SVCB  NOERROR   
+pdns49   atagents   _ard._tcp         PTR   NOERROR   
+pdns49   atagents   zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   atagents   _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   atagents   agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   atagents   agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   atagents   _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   hostagents _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   hostagents _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+pdns49   hostagents _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   hostagents _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   hostagents _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   hostagents _ard._tcp         PTR   NOERROR   
+pdns49   hostagents zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   hostagents _index._agents.agent1 SVCB  NXDOMAIN  
+pdns49   hostagents agent1            SVCB  NOERROR   
+pdns49   hostagents agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns49   hostagents _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+# pdns50: PowerDNS Authoritative Server 5.0.10
+pdns50   noindex    _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   noindex    _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+pdns50   noindex    _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   noindex    _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   noindex    _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   noindex    _ard._tcp         PTR   NOERROR   
+pdns50   noindex    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   noindex    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   noindex    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   noindex    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   noindex    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   withindex  _index._agents    SVCB  NOERROR   
+pdns50   withindex  _index._agents    TXT   NOERROR   TXT "agents=example:a2a";
+pdns50   withindex  _entries._agents  SVCB  NXDOMAIN  
+pdns50   withindex  _search._agents   SVCB  NXDOMAIN  
+pdns50   withindex  _agents           SVCB  NOERROR   
+pdns50   withindex  _ard._tcp         PTR   NOERROR   
+pdns50   withindex  zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   withindex  _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   withindex  agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   withindex  agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   withindex  _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   sibling    _index._agents    SVCB  NXDOMAIN  
+pdns50   sibling    _index._agents    TXT   NXDOMAIN  
+pdns50   sibling    _entries._agents  SVCB  NXDOMAIN  
+pdns50   sibling    _search._agents   SVCB  NXDOMAIN  
+pdns50   sibling    _agents           SVCB  NOERROR   
+pdns50   sibling    _ard._tcp         PTR   NOERROR   
+pdns50   sibling    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   sibling    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   sibling    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   sibling    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   sibling    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   atagents   _index._agents    SVCB  NXDOMAIN  
+pdns50   atagents   _index._agents    TXT   NXDOMAIN  
+pdns50   atagents   _entries._agents  SVCB  NXDOMAIN  
+pdns50   atagents   _search._agents   SVCB  NXDOMAIN  
+pdns50   atagents   _agents           SVCB  NOERROR   
+pdns50   atagents   _ard._tcp         PTR   NOERROR   
+pdns50   atagents   zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   atagents   _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   atagents   agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   atagents   agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   atagents   _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   hostagents _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   hostagents _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+pdns50   hostagents _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   hostagents _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   hostagents _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   hostagents _ard._tcp         PTR   NOERROR   
+pdns50   hostagents zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   hostagents _index._agents.agent1 SVCB  NXDOMAIN  
+pdns50   hostagents agent1            SVCB  NOERROR   
+pdns50   hostagents agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+pdns50   hostagents _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+# coredns: CoreDNS-1.15.0
+coredns  noindex    _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  noindex    _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+coredns  noindex    _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  noindex    _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  noindex    _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  noindex    _ard._tcp         PTR   NOERROR   
+coredns  noindex    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  noindex    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  noindex    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  noindex    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  noindex    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  withindex  _index._agents    SVCB  NOERROR   
+coredns  withindex  _index._agents    TXT   NOERROR   TXT "agents=example:a2a";
+coredns  withindex  _entries._agents  SVCB  NXDOMAIN  
+coredns  withindex  _search._agents   SVCB  NXDOMAIN  
+coredns  withindex  _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  withindex  _ard._tcp         PTR   NOERROR   
+coredns  withindex  zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  withindex  _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  withindex  agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  withindex  agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  withindex  _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  sibling    _index._agents    SVCB  NXDOMAIN  
+coredns  sibling    _index._agents    TXT   NXDOMAIN  
+coredns  sibling    _entries._agents  SVCB  NXDOMAIN  
+coredns  sibling    _search._agents   SVCB  NXDOMAIN  
+coredns  sibling    _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  sibling    _ard._tcp         PTR   NOERROR   
+coredns  sibling    zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  sibling    _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  sibling    agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  sibling    agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  sibling    _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  atagents   _index._agents    SVCB  NXDOMAIN  
+coredns  atagents   _index._agents    TXT   NXDOMAIN  
+coredns  atagents   _entries._agents  SVCB  NXDOMAIN  
+coredns  atagents   _search._agents   SVCB  NXDOMAIN  
+coredns  atagents   _agents           SVCB  NOERROR   
+coredns  atagents   _ard._tcp         PTR   NOERROR   
+coredns  atagents   zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  atagents   _index._agents.agent1 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  atagents   agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  atagents   agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  atagents   _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  hostagents _index._agents    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  hostagents _index._agents    TXT   NOERROR   TXT "v=aid2;u=https://example/card;p=a2a";
+coredns  hostagents _entries._agents  SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  hostagents _search._agents   SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  hostagents _agents           SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  hostagents _ard._tcp         PTR   NOERROR   
+coredns  hostagents zz-random-name    SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  hostagents _index._agents.agent1 SVCB  NXDOMAIN  
+coredns  hostagents agent1            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  hostagents agent2            SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;
+coredns  hostagents _index._agents.agent2 SVCB  NOERROR   SVCB 1 . alpn="h2" port=443;

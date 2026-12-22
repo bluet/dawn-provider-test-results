@@ -1,0 +1,11 @@
+_index._agents SVCB
+_index._agents TXT
+_entries._agents SVCB
+_search._agents SVCB
+_agents SVCB
+_ard._tcp PTR
+zz-random-name SVCB
+_index._agents.agent1 SVCB
+agent1 SVCB
+agent2 SVCB
+_index._agents.agent2 SVCB

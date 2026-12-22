@@ -1,0 +1,64 @@
+# bind: internetsystemsconsortium/bind9@sha256:978201d91548ec63c3b1c1befd5e6a3c9fa127f79f9058fd82d8e3493fe90ce1
+# unbound: klutchell/unbound@sha256:327a63933b64ec218b1e5908904ea84ba49995a04fff3b867f7c17e6bc754856 (Version 1.26.3)
+## resolver config: unbound-aggressive-nsec.conf ( aggressive-nsec: yes )
+### _index._agents.noindex.example SVCB
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 61794
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;_index._agents.noindex.example.	IN	SVCB
+_index._agents.noindex.example.	300 IN	SVCB	1 . alpn="h2" port=443
+### _entries._agents.noindex.example SVCB
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 51320
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;_entries._agents.noindex.example. IN	SVCB
+_entries._agents.noindex.example. 300 IN SVCB	1 . alpn="h2" port=443
+### _search._agents.noindex.example SVCB
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55551
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;_search._agents.noindex.example. IN	SVCB
+_search._agents.noindex.example. 299 IN	SVCB	1 . alpn="h2" port=443
+### zz-random-name.noindex.example SVCB
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 9112
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;zz-random-name.noindex.example.	IN	SVCB
+zz-random-name.noindex.example.	300 IN	SVCB	1 . alpn="h2" port=443
+### _index._agents.agent1.noindex.example SVCB
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 47031
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;_index._agents.agent1.noindex.example. IN SVCB
+_index._agents.agent1.noindex.example. 298 IN SVCB 1 . alpn="h2" port=443
+## resolver config: unbound-plain.conf ( aggressive-nsec: no  qname-minimisation: no )
+### _index._agents.noindex.example SVCB
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 38429
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;_index._agents.noindex.example.	IN	SVCB
+_index._agents.noindex.example.	300 IN	SVCB	1 . alpn="h2" port=443
+### _entries._agents.noindex.example SVCB
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 13602
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;_entries._agents.noindex.example. IN	SVCB
+_entries._agents.noindex.example. 300 IN SVCB	1 . alpn="h2" port=443
+### _search._agents.noindex.example SVCB
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36566
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;_search._agents.noindex.example. IN	SVCB
+_search._agents.noindex.example. 300 IN	SVCB	1 . alpn="h2" port=443
+### zz-random-name.noindex.example SVCB
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 57820
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;zz-random-name.noindex.example.	IN	SVCB
+zz-random-name.noindex.example.	300 IN	SVCB	1 . alpn="h2" port=443
+### _index._agents.agent1.noindex.example SVCB
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33592
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+;_index._agents.agent1.noindex.example. IN SVCB
+_index._agents.agent1.noindex.example. 300 IN SVCB 1 . alpn="h2" port=443

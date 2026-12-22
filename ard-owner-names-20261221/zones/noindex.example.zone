@@ -1,0 +1,6 @@
+$TTL 300
+@ SOA ns.noindex.example. h.noindex.example. 1 3600 600 86400 300
+@ NS ns.noindex.example.
+ns A 127.0.0.1
+* SVCB 1 . alpn="h2" port=443
+* TXT "v=aid2;u=https://example/card;p=a2a"

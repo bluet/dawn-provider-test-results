@@ -1,0 +1,7 @@
+$TTL 300
+@ SOA ns.withindex.example. h.withindex.example. 1 3600 600 86400 300
+@ NS ns.withindex.example.
+ns A 127.0.0.1
+* SVCB 1 . alpn="h2" port=443
+* TXT "v=aid2;u=https://example/card;p=a2a"
+_index._agents TXT "agents=example:a2a"
