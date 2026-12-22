@@ -65,6 +65,8 @@ Answers computed from the query name, on CoreDNS (`template` plugin, no zone fil
 | `bunny-20261201/` | bunny.net DNS through its API, on a public DNSSEC-signed zone |
 | `coredns-20261203/` | CoreDNS 1.15.0 in Docker: the zone files and test records of `triont/dawn-provider-tests`, unsigned and signed, computed answers, and one resolver in front |
 | `https-svcb-20261214/` | HTTPS at an agent hostname and SVCB at `_agents.<agent>`, on zones that answer every name from a wildcard or from code: bunny.net (a static wildcard HTTPS beside a DNS script) and CoreDNS (zone file and `template`, 1.15.0 next to master with the fix), one resolver in front |
+| `ard-owner-names-20261221/` | `_index._agents`, `_entries._agents` and `_search._agents` on a zone with a wildcard SVCB record: six authoritative servers, and a signed zone behind a validating resolver |
+| `per-agent-records-20261222/` | one DNS record per agent instead of a wildcard: time until a new agent is visible through a resolver, transfer to a second server, and listing the names of an NSEC-signed zone |
 
 Each folder has a `README.txt` with the commands used, the results and what was not tested.
 
@@ -73,7 +75,8 @@ Each folder has a `README.txt` with the commands used, the results and what was 
 The CoreDNS test needs only Docker and a clone of `triont/dawn-provider-tests`:
 `./run.sh <path to the clone> > output.txt 2>&1`. The resolver check needs only Docker:
 `./unbound-check.sh > unbound-check-output.txt 2>&1`. The bunny.net test needs a zone of your own
-on that provider; put its name and id into the script.
+on that provider; put its name and id into the script. The tests in `ard-owner-names-20261221/` and
+`per-agent-records-20261222/` need only Docker: `./run.sh` in the folder.
 
 ## What was changed for publication
 
@@ -86,8 +89,8 @@ on that provider; put its name and id into the script.
 
 ## Not tested
 
-Other providers and other servers (Knot, NSD, PowerDNS), HTTPS records with keys other than `alpn`, zone transfer, the
-`TYPE65418` record behind public resolvers (the second public run covered `TYPE65417`), and a
+Other providers, the records in the Results table on other servers (Knot DNS, NSD, PowerDNS), HTTPS records with keys
+other than `alpn`, the `TYPE65418` record behind public resolvers (the second public run covered `TYPE65417`), and a
 DAN or DNS-AID client run against these servers.
 
 ## About

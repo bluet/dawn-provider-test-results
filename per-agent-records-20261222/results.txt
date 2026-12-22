@@ -1,0 +1,29 @@
+run at 2026-12-22T21:28:21Z
+authoritative: Knot DNS 3.6.3 (cznic/knot@sha256:6cba878086fbf555ab19cfd3eed4991caf2521373c23fee495e33550e7ffb775)
+resolver: Version 1.26.3
+agents in big.example: 100000
+[wild] a name never configured: 1 . alpn="h2" port=443
+[neg60.example] asked before creation: NXDOMAIN
+[neg60.example] at the authoritative server after creation: early=NOERROR fresh=NOERROR
+[neg60.example] visible through the resolver after: never asked before = 0s, asked once before creation = 59s
+[sig60] ask another unused name (agent0500a): NXDOMAIN
+[sig60] at the authoritative server after creation: agent0500b=NOERROR
+[sig60] agent0500b was never asked before; visible through the resolver (RFC 8198 on) after 59s
+[big] add 1: commit 22 ms, on the second server 7 ms later
+[big] add 2: commit 22 ms, on the second server 7 ms later
+[big] add 3: commit 22 ms, on the second server 6 ms later
+[big] add 4: commit 19 ms, on the second server 7 ms later
+[big] add 5: commit 20 ms, on the second server 6 ms later
+[big] add 6: commit 19 ms, on the second server 6 ms later
+[big] add 7: commit 19 ms, on the second server 7 ms later
+[big] add 8: commit 20 ms, on the second server 6 ms later
+[big] add 9: commit 19 ms, on the second server 7 ms later
+[big] add 10: commit 20 ms, on the second server 7 ms later
+[big] full transfer: 100016 records in 94 ms
+[sig60] NSEC walk: 1001 agent names listed with 1004 queries
+[big] memory pa-prim 79.7MiB / 31.29GiB
+[big] memory pa-sec 44.35MiB / 31.29GiB
+[neg300.example] asked before creation: NXDOMAIN
+[neg300.example] at the authoritative server after creation: early=NOERROR fresh=NOERROR
+[neg300.example] visible through the resolver after: never asked before = 0s, asked once before creation = 299s
+end 21:35:25Z
