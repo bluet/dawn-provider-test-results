@@ -1,0 +1,23 @@
+README.md
+  s_4b90615a19d8fe::t_9d928ef89efb4a 69,79
+per-agent-records-20261222/results-signing.txt
+  s_4b90615a19d8fe::t_f840dc63c77c59 1-14
+per-agent-records-20261222/run-signing.sh
+  s_4b90615a19d8fe::t_d5b9cea59f6ec3 1-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "452e9979e1c0f5e4623442fe4142ac2871278983",
+  "prompts": {},
+  "sessions": {
+    "s_4b90615a19d8fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c36976e0-42f0-4ef3-96f2-f86477b27440",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "BlueT - Matthew Lien - 練喆明 <BlueT@BlueT.org>"
+    }
+  }
+}
