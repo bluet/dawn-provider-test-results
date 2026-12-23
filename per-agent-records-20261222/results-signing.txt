@@ -1,0 +1,14 @@
+run at 2026-12-23T00:48:20Z
+authoritative: Knot DNS 3.6.3 (cznic/knot@sha256:6cba878086fbf555ab19cfd3eed4991caf2521373c23fee495e33550e7ffb775)
+[nsec] following the NSEC chain: 1000 of 1000 agent names listed with 1002 queries
+[nsec3] following the NSEC chain: 0 of 1000 agent names listed with 1 queries
+[online] following the NSEC chain: 0 of 1000 agent names listed with 50 queries
+[nsec3] 20000 queries for random names returned the hashes of 995 of 1000 agent names
+[nsec3] offline, a list of 10000 guesses (agent0000 to agent9999) turned 499 hashes into names; 496 hashes of random names stayed unknown
+[nsec] one direct query, existing agent: NOERROR, 1 answer record(s)
+[nsec] one direct query, no such agent : NXDOMAIN, 0 answer record(s)
+[nsec3] one direct query, existing agent: NOERROR, 1 answer record(s)
+[nsec3] one direct query, no such agent : NXDOMAIN, 0 answer record(s)
+[online] one direct query, existing agent: NOERROR, 1 answer record(s)
+[online] one direct query, no such agent : NXDOMAIN, 0 answer record(s)
+end 00:48:26Z
